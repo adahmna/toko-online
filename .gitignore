@@ -39,3 +39,6 @@ diag-*.txt
 livechat-dump.txt
 patch-controller.ps1
 setup-tiba-otomatis.ps1
+
+*.log
+cek_*.txt
