@@ -89,6 +89,7 @@
         border-top: 1px solid #eee;
     }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/anim3d.css') }}">
 </head>
 
 <body>
@@ -133,6 +134,7 @@
             &copy; {{ date('Y') }} BSI Cyber Store. All rights reserved.
         </div>
     </div>
+    <script src="{{ asset('js/anim3d.js') }}" defer></script>
 </body>
 
 </html>

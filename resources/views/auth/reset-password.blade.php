@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <title>Reset Password - BSI Cyber Store</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ asset('css/anim3d.css') }}">
 </head>
 
 <body style="margin:0;padding:0;background:#262b36;font-family:'Segoe UI',Arial,sans-serif;min-height:100vh;">
@@ -52,6 +53,8 @@
             </form>
         </div>
     </div>
+    <script src="{{ asset('js/scroll-reveal.js') }}"></script>
+    <script src="{{ asset('js/anim3d.js') }}" defer></script>
 </body>
 
 </html>

@@ -1,10 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Login Customer | BSI CYBER STORE</title>
+
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('image/icon_univ_bsi.png') }}">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -25,11 +26,14 @@
         display: flex;
     }
 
-    /* ---------- Panel kiri: brand & ilustrasi ---------- */
+    /* Panel kiri */
     .brand-panel {
         flex: 1 1 46%;
         position: relative;
-        background: linear-gradient(155deg, #ff7a3d 0%, #f2541c 55%, #d63c0e 100%);
+        background: linear-gradient(155deg,
+                #ff7a3d 0%,
+                #f2541c 55%,
+                #d63c0e 100%);
         color: #fff;
         display: flex;
         flex-direction: column;
@@ -117,18 +121,20 @@
         font-size: 1.05rem;
     }
 
-    /* ---------- Panel kanan: form ---------- */
+    /* Panel kanan */
     .form-panel {
         flex: 1 1 54%;
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         justify-content: center;
         padding: 40px 24px;
+        overflow-y: auto;
     }
 
     .login-card {
         width: 100%;
-        max-width: 400px;
+        max-width: 520px;
+        margin: auto 0;
         opacity: 0;
         transform: translateY(18px);
         animation: card-in 0.55s ease forwards;
@@ -168,7 +174,9 @@
         font-weight: 600;
         font-size: 0.95rem;
         text-decoration: none;
-        transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+        transition: border-color 0.15s ease,
+            box-shadow 0.15s ease,
+            transform 0.15s ease;
     }
 
     .btn-google:hover {
@@ -280,7 +288,8 @@
         font-weight: 700;
         font-size: 1rem;
         cursor: pointer;
-        transition: background 0.15s ease, transform 0.15s ease;
+        transition: background 0.15s ease,
+            transform 0.15s ease;
     }
 
     .btn-submit:hover {
@@ -329,6 +338,7 @@
         color: #f2541c;
     }
 
+    /* Responsif */
     @media (max-width: 860px) {
         .brand-panel {
             display: none;
@@ -338,21 +348,87 @@
             flex: 1 1 100%;
         }
     }
-    </style>
+
+    /* Perbaikan tampilan mobile */
+    @media (max-width: 767.98px) {
+        .login-card {
+            height: auto !important;
+            min-height: 0 !important;
+            overflow: visible !important;
+            padding-bottom: 30px !important;
+        }
+
+        .foot-link {
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            position: relative !important;
+            margin: 22px 0 10px !important;
+            text-align: center !important;
+            z-index: 20 !important;
+        }
+
+        .foot-link a {
+            display: inline-block !important;
+            color: #f2541c !important;
+            font-weight: 700 !important;
+            text-decoration: underline !important;
+        }
+    }
+    
+        /* Tombol pindah Login dan Register */
+        .account-switch {
+            text-align: center;
+            margin-top: 22px;
+            margin-bottom: 15px;
+            color: #8a8078;
+            font-size: 0.9rem;
+        }
+
+        .btn-account-switch {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 13px 16px;
+            margin-top: 12px;
+            border: 1.5px solid #f2541c;
+            border-radius: 10px;
+            background: #fff;
+            color: #f2541c;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-account-switch:hover {
+            background: #f2541c;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+</style>
 </head>
 
 <body>
-
     <div class="login-shell">
 
+        <!-- Panel brand -->
         <div class="brand-panel">
-            <img src="{{ asset('image/logo.png') }}" alt="logo BSI" class="brand-logo">
+            <img src="{{ asset('image/logo.png') }}" alt="Logo BSI" class="brand-logo">
+
             <h1>Belanja apa aja,<br>gampang tinggal klik.</h1>
-            <p>Masuk sebagai customer buat lanjutin belanja, cek keranjang, dan pantau
-                pesanan kamu di BSI Cyber Store.</p>
+
+            <p>
+                Masuk sebagai customer buat lanjutin belanja, cek keranjang,
+                dan pantau pesanan kamu di BSI Cyber Store.
+            </p>
 
             <div class="brand-cart">
-                <div class="bag"><i class="fa-solid fa-bag-shopping"></i></div>
+                <div class="bag">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </div>
+
                 <div class="txt">
                     <strong>Ribuan produk</strong>
                     <small>siap dikirim ke rumahmu</small>
@@ -360,36 +436,50 @@
             </div>
         </div>
 
+        <!-- Form login -->
         <div class="form-panel">
             <div class="login-card">
 
                 <a href="{{ route('beranda') }}" class="back-link">
-                    <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Kembali ke Beranda
                 </a>
 
                 <h2>Login Customer</h2>
-                <p class="sub">Belum punya akun? Daftar dulu, cuma butuh sebentar.</p>
 
-                @if(session()->has('error'))
-                <div class="alert-box">{{ session('error') }}</div>
+                <p class="sub">
+                    Belum punya akun? Daftar dulu, cuma butuh sebentar.
+                </p>
+
+                @if (session()->has('error'))
+                <div class="alert-box">
+                    {{ session('error') }}
+                </div>
                 @endif
 
-                @if(session()->has('success'))
-                <div class="alert-box success">{{ session('success') }}</div>
+                @if (session()->has('success'))
+                <div class="alert-box success">
+                    {{ session('success') }}
+                </div>
                 @endif
 
                 <a href="{{ route('auth.redirect') }}" class="btn-google">
-                    <i class="fa-brands fa-google"></i> Masuk dengan Google
+                    <i class="fa-brands fa-google"></i>
+                    Masuk dengan Google
                 </a>
 
                 <div class="divider">atau pakai email</div>
 
                 <form action="{{ route('customer.login.post') }}" method="POST">
                     @csrf
+
                     <div class="field-wrap">
                         <label class="field-label">Email</label>
+
                         <i class="fa-regular fa-envelope leading"></i>
+
                         <input type="text" name="email" value="{{ old('email') }}" placeholder="nama@email.com">
+
                         @error('email')
                         <span class="field-error">{{ $message }}</span>
                         @enderror
@@ -397,24 +487,40 @@
 
                     <div class="field-wrap">
                         <label class="field-label">Password</label>
+
                         <i class="fa-solid fa-lock leading"></i>
+
                         <input type="password" name="password" id="password_field" placeholder="Masukkan password">
-                        <i class="fa-solid fa-eye toggle-eye" id="eye_icon" onclick="togglePw()"></i>
+
+                        <i class="fa-solid fa-eye toggle-eye" id="eye_icon" onclick="togglePw()">
+                        </i>
+
                         @error('password')
                         <span class="field-error">{{ $message }}</span>
                         @enderror
                     </div>
 
                     <div class="field-meta">
-                        <a href="{{ route('customer.forgot-password') }}">Lupa Password?</a>
+                        <a href="{{ route('customer.forgot-password') }}">
+                            Lupa Password?
+                        </a>
                     </div>
 
-                    <button type="submit" class="btn-submit">Login</button>
+                    <button type="submit" class="btn-submit">
+                        Login
+                    </button>
                 </form>
 
-                <p class="foot-link">
-                    Belum punya akun? <a href="{{ route('customer.register') }}">Daftar di sini</a>
-                </p>
+<div class="account-switch">
+    Belum punya akun?
+    <a href="{{ route('customer.register') }}" class="btn-account-switch">
+        <i class="fa-solid fa-user-plus"></i>
+        &nbsp; Daftar Akun Customer
+    </a>
+</div>
+
+                
+
             </div>
         </div>
 
@@ -422,20 +528,23 @@
 
     <script>
     function togglePw() {
-        const f = document.getElementById('password_field');
-        const i = document.getElementById('eye_icon');
-        if (f.type === 'password') {
-            f.type = 'text';
-            i.classList.remove('fa-eye');
-            i.classList.add('fa-eye-slash');
+        const field = document.getElementById('password_field');
+        const icon = document.getElementById('eye_icon');
+
+        if (field.type === 'password') {
+            field.type = 'text';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
         } else {
-            f.type = 'password';
-            i.classList.remove('fa-eye-slash');
-            i.classList.add('fa-eye');
+            field.type = 'password';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
         }
     }
     </script>
 
+    <script src="{{ asset('js/scroll-reveal.js') }}"></script>
 </body>
 
 </html>
+

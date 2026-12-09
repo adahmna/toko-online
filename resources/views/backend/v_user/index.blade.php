@@ -1,4 +1,4 @@
-@extends('backend.v_layouts.app')
+﻿@extends('backend.v_layouts.app')
 
 @section('judul', 'Data User')
 
@@ -63,18 +63,26 @@
                                 <td>{{ $loop->iteration }}</td>
                                 <td class="text-center">
                                     @php
-                                        $fotoUrl = asset('image/logo.png');
+                                        $fotoUrl = null;
                                         if ($row->foto) {
+                                            $namaFileFoto = basename($row->foto);
                                             foreach (['img-customer', 'img-user'] as $folder) {
-                                                if (file_exists(public_path('storage/' . $folder . '/' . $row->foto))) {
-                                                    $fotoUrl = asset('storage/' . $folder . '/' . $row->foto);
+                                                if (file_exists(public_path('storage/' . $folder . '/' . $namaFileFoto))) {
+                                                    $fotoUrl = asset('storage/' . $folder . '/' . $namaFileFoto);
                                                     break;
                                                 }
                                             }
                                         }
                                     @endphp
-                                    <img src="{{ $fotoUrl }}" alt="{{ $row->nama }}"
-                                        class="rounded-circle" style="width: 45px; height: 45px; object-fit: cover;">
+                                    @if ($fotoUrl)
+                                        <img src="{{ $fotoUrl }}" alt="{{ $row->nama }}"
+                                            class="rounded-circle" style="width: 45px; height: 45px; object-fit: cover;">
+                                    @else
+                                        <span class="rounded-circle bg-light border d-inline-flex justify-content-center align-items-center text-secondary"
+                                            style="width: 45px; height: 45px; font-size: 18px;">
+                                            <i class="fa fa-user"></i>
+                                        </span>
+                                    @endif
                                 </td>
                                 <td>{{ $row->email }}</td>
                                 <td class="text-nowrap">{{ $row->hp ?: '-' }}</td>

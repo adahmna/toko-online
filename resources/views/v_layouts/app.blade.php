@@ -534,41 +534,78 @@
     <link rel="stylesheet" href="{{ asset('css/mobile-fix.css') }}?v={{ time() }}">
     <style>
     /* ===== ANIMASI MENU (HP + DESKTOP) ===== */
-@keyframes navMasuk {
-    from {
-        opacity: 0;
-        transform: translateX(-26px);
+    @keyframes navMasuk {
+        from {
+            opacity: 0;
+            transform: translateX(-26px);
+        }
+
+        to {
+            opacity: 1;
+            transform: none;
+        }
     }
 
-    to {
-        opacity: 1;
-        transform: none;
+    #responsive-nav.nav-buka .category-header,
+    #responsive-nav.nav-buka .menu-header,
+    #responsive-nav.nav-buka .category-list>li,
+    #responsive-nav.nav-buka .menu-list>li {
+        animation: navMasuk .5s cubic-bezier(.22, 1, .36, 1) both;
     }
-}
 
-#responsive-nav.nav-buka .category-header,
-#responsive-nav.nav-buka .menu-header,
-#responsive-nav.nav-buka .category-list>li,
-#responsive-nav.nav-buka .menu-list>li {
-    animation: navMasuk .5s cubic-bezier(.22, 1, .36, 1) both;
-}
+    #responsive-nav.nav-buka .category-header {
+        animation-delay: .05s;
+    }
 
-#responsive-nav.nav-buka .category-header { animation-delay: .05s; }
-#responsive-nav.nav-buka .menu-header { animation-delay: .12s; }
+    #responsive-nav.nav-buka .menu-header {
+        animation-delay: .12s;
+    }
 
-#responsive-nav.nav-buka .menu-list>li:nth-child(1) { animation-delay: .18s; }
-#responsive-nav.nav-buka .menu-list>li:nth-child(2) { animation-delay: .24s; }
-#responsive-nav.nav-buka .menu-list>li:nth-child(3) { animation-delay: .30s; }
-#responsive-nav.nav-buka .menu-list>li:nth-child(4) { animation-delay: .36s; }
-#responsive-nav.nav-buka .menu-list>li:nth-child(5) { animation-delay: .42s; }
+    #responsive-nav.nav-buka .menu-list>li:nth-child(1) {
+        animation-delay: .18s;
+    }
 
-#responsive-nav.nav-buka .category-list>li:nth-child(1) { animation-delay: .18s; }
-#responsive-nav.nav-buka .category-list>li:nth-child(2) { animation-delay: .24s; }
-#responsive-nav.nav-buka .category-list>li:nth-child(3) { animation-delay: .30s; }
-#responsive-nav.nav-buka .category-list>li:nth-child(4) { animation-delay: .36s; }
-#responsive-nav.nav-buka .category-list>li:nth-child(5) { animation-delay: .42s; }
-#responsive-nav.nav-buka .category-list>li:nth-child(6) { animation-delay: .48s; }
-/* ===== LOADING HALAMAN MEWAH ===== */
+    #responsive-nav.nav-buka .menu-list>li:nth-child(2) {
+        animation-delay: .24s;
+    }
+
+    #responsive-nav.nav-buka .menu-list>li:nth-child(3) {
+        animation-delay: .30s;
+    }
+
+    #responsive-nav.nav-buka .menu-list>li:nth-child(4) {
+        animation-delay: .36s;
+    }
+
+    #responsive-nav.nav-buka .menu-list>li:nth-child(5) {
+        animation-delay: .42s;
+    }
+
+    #responsive-nav.nav-buka .category-list>li:nth-child(1) {
+        animation-delay: .18s;
+    }
+
+    #responsive-nav.nav-buka .category-list>li:nth-child(2) {
+        animation-delay: .24s;
+    }
+
+    #responsive-nav.nav-buka .category-list>li:nth-child(3) {
+        animation-delay: .30s;
+    }
+
+    #responsive-nav.nav-buka .category-list>li:nth-child(4) {
+        animation-delay: .36s;
+    }
+
+    #responsive-nav.nav-buka .category-list>li:nth-child(5) {
+        animation-delay: .42s;
+    }
+
+    #responsive-nav.nav-buka .category-list>li:nth-child(6) {
+        animation-delay: .48s;
+    }
+
+    /* ===== LOADING HALAMAN MEWAH ===== */
     #pageLoader {
         position: fixed;
         inset: 0;
@@ -711,20 +748,21 @@
         }
     }
     </style>
-<style id="deskripsi-justify">
-/* deskripsi produk rata kanan-kiri */
-.product-details p,
-.product-details p *,
-.product-body p,
-.product-body p * {
-    text-align: justify !important;
-    text-justify: inter-word;
-    word-break: normal;
-    overflow-wrap: break-word;
-    hyphens: auto;
-    -webkit-hyphens: auto;
-}
-</style>
+    <style id="deskripsi-justify">
+    /* deskripsi produk rata kanan-kiri */
+    .product-details p,
+    .product-details p *,
+    .product-body p,
+    .product-body p * {
+        text-align: justify !important;
+        text-justify: inter-word;
+        word-break: normal;
+        overflow-wrap: break-word;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+    }
+    </style>
+    <link rel="stylesheet" href="{{ asset('css/animasi.css') }}?v={{ filemtime(public_path('css/animasi.css')) }}">
 </head>
 
 <body data-user="{{ auth()->check() ? (auth()->user()->nama ?? auth()->user()->name ?? '') : '' }}">
@@ -743,7 +781,8 @@
                     <span>Selamat datang di BSI Cyber Store</span>
                 </div>
                 <div class="pull-right">
-                    <button type="button" id="themeToggle" class="theme-toggle" aria-label="Ganti tema">🌙</button>
+                    <button type="button" id="themeToggle" class="theme-toggle" aria-label="Ganti tema"><i
+                            class="fa-solid fa-moon"></i></button>
                     <span id="jamRealtimeCustomer" style="font-weight:600;"></span>
                     <span id="tanggalRealtimeCustomer" style="margin-left:8px;"></span>
                 </div>
@@ -854,10 +893,13 @@
     </header>
     <!-- /HEADER -->
 
+    @php $halamanLipat = request()->routeIs('customer.akun', 'customer.riwayat.*', 'wishlist', 'bandingkan', 'customer.produk.*', 'produk.kategori', 'kontak', 'karir.*', 'tentang', 'pengiriman', 'panduan-pengiriman');
+    $tampilSidebar = !$halamanLipat && !request()->routeIs('order.cart'); @endphp
     <!-- NAVIGATION -->
     <div id="navigation">
         <div class="container">
             <div id="responsive-nav">
+                @if (true)
                 <!-- category nav -->
                 <div class="category-nav">
                     <span class="category-header">Kategori <i class="fa fa-list kategori-icon-anim"></i></span>
@@ -869,6 +911,7 @@
                         <li><a href="{{ route('customer.produk.index') }}">Lihat Semua</a></li>
                     </ul>
                 </div>
+                @endif
                 <!-- /category nav -->
 
                 <!-- menu nav -->
@@ -877,6 +920,8 @@
                     <ul class="menu-list">
                         <li><a href="{{ route('beranda') }}">Beranda</a></li>
                         <li><a href="{{ route('customer.produk.index') }}">Produk</a></li>
+                        @if (auth()->check() && (string) auth()->user()->role === '2')
+                                                @endif
                         <li><a href="https://maps.app.goo.gl/mszkz9TNzRnMFh9M7" target="_blank"
                                 rel="noopener">Lokasi</a></li>
                         <li><a href="{{ route('kontak') }}">Hubungi Kami</a></li>
@@ -940,6 +985,7 @@
     <div class="section">
         <div class="container">
             <div class="row">
+                @if ($tampilSidebar)
                 <!-- ASIDE -->
                 <div id="aside"
                     class="col-md-3 {{ request()->segment(1) == '' || request()->segment(1) == 'beranda' ? '' : 'hidden-xs hidden-sm' }}">
@@ -988,16 +1034,20 @@
                             $kategoriSidebar = DB::table('kategori')->orderBy('nama_kategori', 'asc')->get();
                             @endphp
                             @foreach ($kategoriSidebar as $row)
-                            <li><a href="{{ route('produk.kategori', data_get($row, 'id')) }}">{{ data_get($row, 'nama_kategori') }}</a></li>
+                            <li><a
+                                    href="{{ route('produk.kategori', data_get($row, 'id')) }}">{{ data_get($row, 'nama_kategori') }}</a>
+                            </li>
                             @endforeach
                         </ul>
                     </div>
                     <!-- /aside widget -->
                 </div>
                 <!-- /ASIDE -->
+                @endif
 
                 <!-- MAIN -->
-                <div id="main" class="col-md-9">
+                <div id="main"
+                    class="{{ $tampilSidebar ? 'col-md-9' : 'col-md-9 col-md-offset-3 main-sebelah-kategori' }}">
                     <!-- STORE -->
                     <div id="store">
                         <div class="row">
@@ -1240,7 +1290,7 @@
                                     <li>
                                         <a href="${href}" class="notif-item ${isUnread ? 'notif-unread' : ''}">
                                             <span class="notif-dot"></span>
-                                            <div class="notif-title">📦 ${escapeHtml(o.kode_pesanan)} &middot; ${escapeHtml(o.status)}</div>
+                                            <div class="notif-title">&#128230; ${escapeHtml(o.kode_pesanan)} &middot; ${escapeHtml(o.status)}</div>
                                             <div class="notif-sub">${escapeHtml(o.customer_name)} &bull; ${escapeHtml(o.total_format)}</div>
                                             <div class="notif-time">${escapeHtml(o.waktu)}</div>
                                         </a>
@@ -1252,7 +1302,7 @@
                         html += `
                                     <li class="notif-item ${isUnread ? 'notif-unread' : ''}">
                                         <span class="notif-dot"></span>
-                                        <div class="notif-title">👤 ${escapeHtml(u.nama)} (${escapeHtml(u.role)})</div>
+                                        <div class="notif-title">&#128100; ${escapeHtml(u.nama)} (${escapeHtml(u.role)})</div>
                                         <div class="notif-time">${escapeHtml(u.waktu)}</div>
                                     </li>`;
                     });
@@ -1282,7 +1332,7 @@
     @php session(['welcome_shown' => Auth::id()]); @endphp
     <!-- ===== TOAST SELAMAT DATANG ===== -->
     <div id="bsiToast" class="bsi-toast" role="alert">
-        <div class="bsi-toast-icon">👋</div>
+        <div class="bsi-toast-icon">&#128075;</div>
         <div class="bsi-toast-text">
             Halo, selamat datang <strong>{{ Auth::user()->nama }}</strong> di BSI Cyber Store
         </div>
@@ -1336,7 +1386,7 @@
             for (var n = el; n && n.nodeType === 1; n = n.parentElement) {
                 var cs = getComputedStyle(n);
                 if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.05)
-                return false;
+                    return false;
             }
             var r = el.getBoundingClientRect();
             if (r.width < 5 || r.height < 5) return false;
@@ -1456,99 +1506,239 @@
     </script>
     <!-- ===== END BAR ATAS ===== -->
 
-    <!-- ===== KARTU PRODUK: tombol berdampingan + label kecil ===== -->
-    <style>
-    @media (max-width: 768px) {
-        .aksi-produk-fix {
-            display: flex !important;
-            flex-direction: row !important;
-            flex-wrap: wrap;
-            align-items: center !important;
-            gap: 10px !important;
-        }
-
-        .aksi-produk-fix>* {
-            margin: 0 !important;
-            float: none !important;
-        }
-
-        .lbl-kecil,
-        .lbl-kecil * {
-            font-size: 10px !important;
-            line-height: 1.2 !important;
-        }
-
-        .lbl-kecil,
-        .lbl-kecil>* {
-            padding: 4px 8px !important;
-        }
+    <!-- ===== KARTU PRODUK: responsif ===== -->
+<style>
+/* ---------- HP + TABLET: grid kartu produk ---------- */
+@media (max-width: 991px) {
+    html body #store .row:has(> [class*="col-"] > .product) {
+        display: flex !important;
+        flex-wrap: wrap;
     }
-    </style>
-    <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        function adalahPesan(b) {
-            return b.textContent.trim().toUpperCase() === 'PESAN';
-        }
-        var semuaPesan = Array.prototype.filter.call(document.querySelectorAll('a, button'), adalahPesan);
 
-        // 1. tombol pencarian + PESAN berdampingan
-        semuaPesan.forEach(function(b) {
-            var el = b;
-            for (var i = 0; i < 4 && el.parentElement; i++) {
-                el = el.parentElement;
-                if (el.querySelector('.fa-search, .fa-magnifying-glass, [class*="search"]')) {
-                    el.classList.add('aksi-produk-fix');
-                    break;
-                }
+    html body #store .row:has(> [class*="col-"] > .product)::before,
+    html body #store .row:has(> [class*="col-"] > .product)::after,
+    html body #store .row:has(> [class*="col-"] > .product) > .clearfix {
+        display: none !important;
+    }
+
+    /* HP: 2 kolom */
+    html body #store .row > [class*="col-"]:has(> .product) {
+        display: flex !important;
+        float: none !important;
+        width: 50% !important;
+        max-width: 50% !important;
+        padding: 0 6px !important;
+        margin: 0 0 16px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* kartu */
+    html body #store .row > [class*="col-"] > .product {
+        width: 100% !important;
+        margin: 0 !important;
+        display: flex !important;
+        flex-direction: column;
+        box-sizing: border-box;
+    }
+
+    /* gambar kotak rapi */
+    html body #store .product .product-thumb {
+        position: relative;
+        width: 100% !important;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        flex: 0 0 auto;
+    }
+
+    html body #store .product .product-thumb > img,
+    html body #store .product .product-thumb img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover;
+        display: block;
+    }
+
+    /* tombol "DETAIL PRODUK" di atas gambar: lebih kecil */
+    html body #store .product .product-thumb .main-btn,
+    html body #store .product .product-thumb .quick-view {
+        font-size: 11px !important;
+        line-height: 1.3 !important;
+        padding: 6px 8px !important;
+        width: auto !important;
+        height: auto !important;
+    }
+
+    /* isi kartu */
+    html body #store .product .product-body {
+        flex: 1 1 auto;
+        display: flex !important;
+        flex-direction: column;
+        padding: 12px 10px !important;
+        text-align: left;
+    }
+
+    html body #store .product .product-price {
+        font-size: 14px !important;
+        margin: 0 0 4px !important;
+    }
+
+    html body #store .product .product-name {
+        font-size: 13px !important;
+        line-height: 1.35 !important;
+        margin: 0 0 10px !important;
+        min-height: 2.7em;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    /* area tombol: PESAN 1 baris penuh, ikon sama besar di bawahnya */
+    html body #store .product .product-btns,
+    html body #store .product .aksi-produk-fix {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+        margin-top: auto !important;
+        padding-top: 8px;
+        width: 100% !important;
+    }
+
+    html body #store .product .product-btns > *,
+    html body #store .product .aksi-produk-fix > * {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+        width: auto !important;
+        height: 38px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        float: none !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+        line-height: 1 !important;
+    }
+
+    html body #store .product .product-btns > * i,
+    html body #store .product .aksi-produk-fix > * i {
+        margin: 0 !important;
+        font-size: 15px !important;
+    }
+
+    html body #store .product .product-btns > .primary-btn,
+    html body #store .product .product-btns > .add-to-cart,
+    html body #store .product .aksi-produk-fix > .btn-pesan-fix {
+        flex: 1 0 100% !important;
+        order: -1 !important;
+        height: 40px !important;
+        font-size: 12px !important;
+        gap: 6px;
+    }
+}
+
+/* tablet: 3 kolom */
+@media (min-width: 768px) and (max-width: 991px) {
+    html body #store .row > [class*="col-"]:has(> .product) {
+        width: 33.3333% !important;
+        max-width: 33.3333% !important;
+    }
+}
+
+/* HP kecil */
+@media (max-width: 360px) {
+    html body #store .row > [class*="col-"]:has(> .product) {
+        padding: 0 6px !important;
+    }
+
+    html body #store .product .product-name {
+        font-size: 12px !important;
+    }
+
+    html body #store .product .product-btns > *,
+    html body #store .product .aksi-produk-fix > * {
+        height: 36px !important;
+    }
+}
+
+/* label kecil (dipakai skrip di bawah) */
+@media (max-width: 768px) {
+    .lbl-kecil,
+    .lbl-kecil * {
+        font-size: 10px !important;
+        line-height: 1.2 !important;
+    }
+
+    .lbl-kecil,
+    .lbl-kecil > * {
+        padding: 4px 8px !important;
+    }
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    function adalahPesan(b) {
+        return b.textContent.trim().toUpperCase() === 'PESAN';
+    }
+    var semuaPesan = Array.prototype.filter.call(document.querySelectorAll('a, button'), adalahPesan);
+
+    // cadangan kalau tombol tidak dibungkus .product-btns: tandai wadah + PESAN
+    semuaPesan.forEach(function(b) {
+        var el = b;
+        for (var i = 0; i < 4 && el.parentElement; i++) {
+            var anak = el;
+            el = el.parentElement;
+            if (el.querySelector('.fa-search, .fa-search-plus, .fa-magnifying-glass, [class*="search"]')) {
+                el.classList.add('aksi-produk-fix');
+                anak.classList.add('btn-pesan-fix');
+                break;
             }
-        });
-
-        // kartu produk = ancestor yang berisi tepat satu tombol PESAN
-        function dalamKartuProduk(el) {
-            for (var p = el.parentElement; p && p !== document.body; p = p.parentElement) {
-                var jumlah = Array.prototype.filter.call(p.querySelectorAll('a, button'), adalahPesan).length;
-                if (jumlah === 1) return true;
-                if (jumlah > 1) return false;
-            }
-            return false;
         }
-
-        // 2. label Kategori: kecil hanya di kartu produk
-        var daftar = [];
-        var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-        var n;
-        while ((n = w.nextNode())) {
-            if (n.nodeValue.trim().toLowerCase() === 'kategori') daftar.push(n.parentElement);
-        }
-
-        var menuHeader = document.querySelector('.menu-header');
-        daftar.forEach(function(el) {
-            if (dalamKartuProduk(el)) {
-                var p = el.parentElement;
-                if (p && p.textContent.trim().length < 40) {
-                    p.classList.add('lbl-kecil');
-                } else {
-                    el.classList.add('lbl-kecil');
-                    if (el.nextElementSibling) el.nextElementSibling.classList.add('lbl-kecil');
-                }
-            } else if (menuHeader) {
-                // judul KATEGORI di panel: samakan dengan MENU
-                var cs = getComputedStyle(menuHeader);
-                var target = el;
-                target.style.setProperty('font-size', cs.fontSize, 'important');
-                target.style.setProperty('font-weight', cs.fontWeight, 'important');
-                target.style.setProperty('letter-spacing', cs.letterSpacing, 'important');
-                target.style.setProperty('line-height', cs.lineHeight, 'important');
-                var box = el.parentElement;
-                if (box && box.textContent.trim().length < 40) {
-                    box.style.setProperty('padding-top', cs.paddingTop, 'important');
-                    box.style.setProperty('padding-bottom', cs.paddingBottom, 'important');
-                }
-            }
-        });
     });
-    </script>
-    <!-- ===== END KARTU PRODUK ===== -->
+
+    function dalamKartuProduk(el) {
+        for (var p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+            var jumlah = Array.prototype.filter.call(p.querySelectorAll('a, button'), adalahPesan).length;
+            if (jumlah === 1) return true;
+            if (jumlah > 1) return false;
+        }
+        return false;
+    }
+
+    var daftar = [];
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var n;
+    while ((n = w.nextNode())) {
+        if (n.nodeValue.trim().toLowerCase() === 'kategori') daftar.push(n.parentElement);
+    }
+
+    var menuHeader = document.querySelector('.menu-header');
+    daftar.forEach(function(el) {
+        if (dalamKartuProduk(el)) {
+            var p = el.parentElement;
+            if (p && p.textContent.trim().length < 40) {
+                p.classList.add('lbl-kecil');
+            } else {
+                el.classList.add('lbl-kecil');
+                if (el.nextElementSibling) el.nextElementSibling.classList.add('lbl-kecil');
+            }
+        } else if (menuHeader) {
+            var cs = getComputedStyle(menuHeader);
+            el.style.setProperty('font-size', cs.fontSize, 'important');
+            el.style.setProperty('font-weight', cs.fontWeight, 'important');
+            el.style.setProperty('letter-spacing', cs.letterSpacing, 'important');
+            el.style.setProperty('line-height', cs.lineHeight, 'important');
+            var box = el.parentElement;
+            if (box && box.textContent.trim().length < 40) {
+                box.style.setProperty('padding-top', cs.paddingTop, 'important');
+                box.style.setProperty('padding-bottom', cs.paddingBottom, 'important');
+            }
+        }
+    });
+});
+</script>
+<!-- ===== END KARTU PRODUK ===== -->
 
     <!-- ===== NAMA USER DI ATAS IKON HEADER (MOBILE) ===== -->
     <style>
@@ -1749,7 +1939,7 @@
             var href = a.getAttribute('href') || '';
             if (!href || href.charAt(0) === '#' || /^(javascript:|mailto:|tel:)/i.test(href)) return;
             if (a.target === '_blank' || a.hasAttribute('download') || a.hasAttribute('data-toggle'))
-        return;
+                return;
             if (a.origin && a.origin !== location.origin) return;
             tampil();
         });
@@ -1794,7 +1984,7 @@
             if (dalamFixedLain(e.target, panel)) return;
             var tutup = panel.querySelector(
                 '[class*="close" i], [id*="close" i], [aria-label*="close" i], [aria-label*="tutup" i], [onclick*="close" i], [onclick*="toggle" i]'
-                );
+            );
             if (tutup) tutup.click();
         }, true);
     })();
@@ -1823,7 +2013,7 @@
             max-width: 100%;
         }
 
-        #footer .footer > p {
+        #footer .footer>p {
             text-align: center;
             font-size: 13px;
             line-height: 1.6;
@@ -2021,6 +2211,7 @@
             display: block;
             font-size: 11px;
         }
+
         /* ---- Filter Kategori: chip ---- */
         #aside .list-links {
             display: flex !important;
@@ -2056,6 +2247,20 @@
         }
     }
     </style>
+    <!-- ===== KONTEN SEJAJAR PANEL KATEGORI (desktop) ===== -->
+    <style>
+    @media (min-width: 992px) {
+        #main.main-sebelah-kategori {
+            min-height: 480px;
+        }
+    }
+
+    #main .table-responsive,
+    #main table {
+        max-width: 100%;
+    }
+    </style>
+    <!-- ===== END KONTEN SEJAJAR PANEL KATEGORI ===== -->
     <!-- ===== END ASIDE RESPONSIVE ===== -->
     <!-- ===== ANIMASI IKON PANEL KATEGORI & MENU (panel-icon-luxe) ===== -->
     <style>
@@ -2065,9 +2270,9 @@
         transform-origin: center;
         /* ikon putih dengan sapuan kilau emas */
         background-image: linear-gradient(105deg,
-            #ffffff 0%, #ffffff 38%,
-            #ffe9a8 46%, #ffc94d 50%, #ffe9a8 54%,
-            #ffffff 62%, #ffffff 100%);
+                #ffffff 0%, #ffffff 38%,
+                #ffe9a8 46%, #ffc94d 50%, #ffe9a8 54%,
+                #ffffff 62%, #ffffff 100%);
         background-size: 300% 100%;
         background-position: 120% 0;
         -webkit-background-clip: text;
@@ -2096,22 +2301,45 @@
     }
 
     @keyframes luxeShine {
-        0%   { background-position: 120% 0; }
-        55%  { background-position: -20% 0; }
-        100% { background-position: -20% 0; }
+        0% {
+            background-position: 120% 0;
+        }
+
+        55% {
+            background-position: -20% 0;
+        }
+
+        100% {
+            background-position: -20% 0;
+        }
     }
 
     @keyframes luxeGlow {
-        0%, 100% { filter: drop-shadow(0 0 1px rgba(255, 220, 140, .25)); }
-        50%      { filter: drop-shadow(0 0 7px rgba(255, 210, 122, .85)); }
+
+        0%,
+        100% {
+            filter: drop-shadow(0 0 1px rgba(255, 220, 140, .25));
+        }
+
+        50% {
+            filter: drop-shadow(0 0 7px rgba(255, 210, 122, .85));
+        }
     }
 
     @keyframes luxeGlowHover {
-        0%, 100% { filter: drop-shadow(0 0 5px rgba(255, 210, 122, .8)); }
-        50%      { filter: drop-shadow(0 0 12px rgba(255, 190, 80, 1)); }
+
+        0%,
+        100% {
+            filter: drop-shadow(0 0 5px rgba(255, 210, 122, .8));
+        }
+
+        50% {
+            filter: drop-shadow(0 0 12px rgba(255, 190, 80, 1));
+        }
     }
 
     @media (prefers-reduced-motion: reduce) {
+
         .category-header i,
         .menu-header i {
             animation: none !important;
@@ -2142,19 +2370,42 @@
     }
 
     @keyframes panelIconWiggle {
-        0%, 50%, 100% { transform: rotate(0deg); }
-        10% { transform: rotate(-15deg); }
-        20% { transform: rotate(15deg); }
-        30% { transform: rotate(-10deg); }
-        40% { transform: rotate(10deg); }
+
+        0%,
+        50%,
+        100% {
+            transform: rotate(0deg);
+        }
+
+        10% {
+            transform: rotate(-15deg);
+        }
+
+        20% {
+            transform: rotate(15deg);
+        }
+
+        30% {
+            transform: rotate(-10deg);
+        }
+
+        40% {
+            transform: rotate(10deg);
+        }
     }
 
     @keyframes panelIconSpin {
-        from { transform: rotate(0deg); }
-        to { transform: rotate(360deg); }
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(360deg);
+        }
     }
 
     @media (prefers-reduced-motion: reduce) {
+
         .category-header i,
         .menu-header i {
             animation: none !important;
@@ -2191,6 +2442,822 @@
     })();
     </script>
     <!-- ===== END HEADER IKUT SCROLL ===== -->
+    <script src="{{ asset('js/scroll-reveal.js') }}"></script>
+    <script src="{{ asset('js/animasi.js') }}?v={{ filemtime(public_path('js/animasi.js')) }}"></script>
+    @include('partials.flash-toast')
+    <script>
+    window.A3D_OFF = true;
+    </script>
+    <!-- ===== FOTO PROFIL: MENU HOVER (foto-profil-menu) ===== -->
+    <style>
+    .foto-wrap {
+        position: relative;
+        display: block;
+        margin: 0 auto;
+        border-radius: 50%;
+        overflow: hidden;
+        cursor: pointer;
+        outline: none;
+    }
+
+    .foto-wrap img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        margin: 0 !important;
+    }
+
+    .foto-menu {
+        /* foto-menu-ikon */
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: rgba(0, 0, 0, .55);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity .2s ease, visibility .2s ease;
+    }
+
+    .foto-wrap:hover .foto-menu,
+    .foto-wrap:focus-within .foto-menu,
+    .foto-wrap.open .foto-menu {
+        /* foto-menu-ikon */
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: rgba(0, 0, 0, .55);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity .2s ease, visibility .2s ease;
+    }
+
+    .foto-menu button {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .95);
+        color: #222;
+        font-size: 16px;
+        line-height: 1;
+        cursor: pointer;
+        transition: background .15s, color .15s, transform .15s;
+    }
+
+    .foto-menu button i {
+        margin: 0;
+        font-size: 16px;
+    }
+
+    .foto-menu button:hover {
+        transform: scale(1.12);
+    }
+
+    .foto-menu button:hover {
+        background: #F8694A;
+        color: #fff;
+    }
+
+    .foto-menu button.foto-hapus:hover {
+        background: #e74c3c;
+    }
+
+    .foto-hint {
+        text-align: center;
+        font-size: 12px;
+        color: #888;
+        margin: 10px 0;
+    }
+
+    .foto-hint button {
+        border: 0;
+        background: none;
+        color: #1976d2;
+        text-decoration: underline;
+        cursor: pointer;
+        padding: 0 0 0 6px;
+        font-size: 12px;
+    }
+
+    .foto-lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 100001;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, .85);
+        padding: 20px;
+        cursor: zoom-out;
+    }
+
+    .foto-lightbox.show {
+        display: flex;
+    }
+
+    .foto-lightbox img {
+        max-width: 90vw;
+        max-height: 85vh;
+        border-radius: 8px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, .6);
+    }
+
+    .foto-lightbox .foto-lb-close {
+        position: absolute;
+        top: 14px;
+        right: 20px;
+        border: 0;
+        background: none;
+        color: #fff;
+        font-size: 34px;
+        line-height: 1;
+        cursor: pointer;
+    }
+    </style>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var fileInput = document.querySelector('#main input[type="file"]');
+        if (!fileInput) return;
+
+        var hapus = Array.prototype.filter.call(document.querySelectorAll('#main input[type="checkbox"]'),
+            function(c) {
+                var t = (c.closest('label') || c.parentElement || {}).textContent || '';
+                return /hapus/i.test(t) || /hapus/i.test(c.name || '');
+            })[0] || null;
+
+        // cari foto profil: gambar terdekat sebelum input file
+        var img = null;
+        Array.prototype.forEach.call(document.querySelectorAll('#main img'), function(el) {
+            if (el.compareDocumentPosition(fileInput) & Node.DOCUMENT_POSITION_FOLLOWING) {
+                if (el.getBoundingClientRect().width >= 60) img = el;
+            }
+        });
+        if (!img) return;
+
+        var cs = getComputedStyle(img);
+        var size = Math.round(img.getBoundingClientRect().width);
+        var srcAsli = img.currentSrc || img.src;
+        var placeholder = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#d9dde3"/><circle cx="50" cy="38" r="18" fill="#fff"/><path d="M14 100c0-22 16-36 36-36s36 14 36 36z" fill="#fff"/></svg>'
+        );
+
+        // bungkus foto + overlay menu
+        var wrap = document.createElement('div');
+        wrap.className = 'foto-wrap';
+        wrap.tabIndex = 0;
+        wrap.style.width = size + 'px';
+        wrap.style.maxWidth = '100%';
+        wrap.style.aspectRatio = '1 / 1';
+        wrap.style.margin = cs.marginTop + ' auto ' + cs.marginBottom;
+        img.parentNode.insertBefore(wrap, img);
+        wrap.appendChild(img);
+
+        var menu = document.createElement('div');
+        menu.className = 'foto-menu';
+        menu.innerHTML =
+            '<button type="button" class="foto-lihat" title="Lihat foto" aria-label="Lihat foto"><i class="fa fa-eye"></i></button>' +
+            '<button type="button" class="foto-ganti" title="Ganti foto" aria-label="Ganti foto"><i class="fa fa-camera"></i></button>' +
+            (hapus ?
+                '<button type="button" class="foto-hapus" title="Hapus foto" aria-label="Hapus foto"><i class="fa fa-trash"></i></button>' :
+                '');
+        wrap.appendChild(menu);
+
+        var hint = document.createElement('div');
+        hint.className = 'foto-hint';
+        hint.style.display = 'none';
+        wrap.parentNode.insertBefore(hint, wrap.nextSibling);
+
+        // sembunyikan kontrol lama (tetap ada di form supaya ikut terkirim)
+        function aman(g) {
+            return g && !g.contains(wrap) &&
+                !g.querySelector(
+                    'input:not([type=file]):not([type=checkbox]):not([type=hidden]), textarea, select, button');
+        }
+        var grup = fileInput.closest('.form-group, .mb-3, .mb-4') || fileInput.parentElement;
+        if (aman(grup)) {
+            grup.style.display = 'none';
+        } else {
+            fileInput.style.display = 'none';
+            if (fileInput.id) {
+                var lb = document.querySelector('label[for="' + fileInput.id + '"]');
+                if (lb) lb.style.display = 'none';
+            }
+            if (hapus) {
+                var g2 = hapus.closest('.form-check, label') || hapus.parentElement;
+                if (g2 && !g2.contains(wrap) && !g2.contains(fileInput.form)) g2.style.display = 'none';
+            }
+        }
+
+        function tampilHint(teks, batal) {
+            hint.innerHTML = '';
+            hint.appendChild(document.createTextNode(teks));
+            if (batal) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.textContent = 'Batalkan';
+                b.addEventListener('click', function() {
+                    fileInput.value = '';
+                    if (hapus) hapus.checked = false;
+                    img.src = srcAsli;
+                    hint.style.display = 'none';
+                });
+                hint.appendChild(b);
+            }
+            hint.style.display = 'block';
+        }
+
+        // lightbox
+        var lb = document.createElement('div');
+        lb.className = 'foto-lightbox';
+        lb.innerHTML =
+            '<button type="button" class="foto-lb-close" aria-label="Tutup">&times;</button><img alt="">';
+        document.body.appendChild(lb);
+
+        function tutupLb() {
+            lb.classList.remove('show');
+        }
+        lb.addEventListener('click', tutupLb);
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') tutupLb();
+        });
+
+        menu.querySelector('.foto-lihat').addEventListener('click', function(e) {
+            e.stopPropagation();
+            lb.querySelector('img').src = img.src;
+            lb.classList.add('show');
+        });
+
+        menu.querySelector('.foto-ganti').addEventListener('click', function(e) {
+            e.stopPropagation();
+            fileInput.click();
+        });
+
+        fileInput.addEventListener('change', function() {
+            var file = fileInput.files && fileInput.files[0];
+            if (!file) return;
+            if (file.size > 2 * 1024 * 1024) {
+                alert('Ukuran foto maksimal 2 MB.');
+                fileInput.value = '';
+                return;
+            }
+            var fr = new FileReader();
+            fr.onload = function(ev) {
+                img.src = ev.target.result;
+            };
+            fr.readAsDataURL(file);
+            if (hapus) hapus.checked = false;
+            tampilHint('Foto baru akan disimpan setelah klik Simpan.', true);
+        });
+
+        var btnHapus = menu.querySelector('.foto-hapus');
+        if (btnHapus) {
+            btnHapus.addEventListener('click', function(e) {
+                e.stopPropagation();
+                fileInput.value = '';
+                hapus.checked = true;
+                img.src = placeholder;
+                tampilHint('Foto akan dihapus setelah klik Simpan.', true);
+            });
+        }
+
+        // layar sentuh: tap foto untuk buka/tutup menu
+        var sentuh = window.matchMedia && window.matchMedia('(hover: none)').matches;
+        wrap.addEventListener('click', function(e) {
+            if (!sentuh || e.target.closest('button')) return;
+            wrap.classList.toggle('open');
+        });
+        document.addEventListener('click', function(e) {
+            if (!wrap.contains(e.target)) wrap.classList.remove('open');
+        });
+    });
+    </script>
+    <style>
+    /* foto-menu-override */
+    .foto-wrap {
+        position: relative !important;
+        overflow: hidden !important;
+    }
+
+    .foto-wrap .foto-menu {
+        position: absolute !important;
+        inset: 0 !important;
+        z-index: 5 !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        background: rgba(0, 0, 0, .55) !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        transition: opacity .2s ease, visibility .2s ease !important;
+    }
+
+    .foto-wrap:hover .foto-menu,
+    .foto-wrap:focus-within .foto-menu,
+    .foto-wrap.open .foto-menu {
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+
+    .foto-wrap .foto-menu button {
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border: 0 !important;
+        border-radius: 50% !important;
+        background: rgba(255, 255, 255, .95) !important;
+        color: #222 !important;
+        font-size: 16px !important;
+        line-height: 1 !important;
+        cursor: pointer !important;
+    }
+
+    .foto-wrap .foto-menu button i {
+        margin: 0 !important;
+        font-size: 16px !important;
+        color: inherit !important;
+    }
+
+    .foto-wrap .foto-menu button:hover {
+        background: #F8694A !important;
+        color: #fff !important;
+        transform: scale(1.12);
+    }
+
+    .foto-wrap .foto-menu button.foto-hapus:hover {
+        background: #e74c3c !important;
+    }
+    </style><!-- ===== END FOTO PROFIL: MENU HOVER ===== -->
+    <!-- ===== KATEGORI BISA DILIPAT (kategori-lipat-v2, hanya Edit Akun & Riwayat Belanja) ===== -->
+    @if ($halamanLipat)
+    <style>
+    @media (min-width: 992px) {
+        #navigation .category-nav .category-header {
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ikon: matikan putaran/goyang lama, ganti transisi halus */
+        #navigation .category-nav .category-header i {
+            animation: luxeGlow 3.2s ease-in-out infinite !important;
+            transition: transform .6s cubic-bezier(.34, 1.56, .64, 1) !important;
+            transform: rotate(0deg) scale(1);
+        }
+
+        #navigation .category-nav .category-header:hover i {
+            transform: rotate(0deg) scale(1.15);
+            animation: luxeGlow 3.2s ease-in-out infinite !important;
+        }
+
+        body.kategori-tutup #navigation .category-nav .category-header i {
+            transform: rotate(180deg) scale(1);
+        }
+
+        body.kategori-tutup #navigation .category-nav .category-header:hover i {
+            transform: rotate(180deg) scale(1.15);
+        }
+
+        #navigation .category-nav .category-header:active i {
+            transform: scale(.85) !important;
+            transition-duration: .12s !important;
+        }
+        /* daftar kategori terlipat ke atas */
+        #navigation .category-nav .category-list {
+            display: block !important;
+            clip-path: inset(0 0 0 0);
+            transition: clip-path .5s cubic-bezier(.22, 1, .36, 1), opacity .35s ease, visibility 0s linear 0s !important;
+        }
+
+        body.kategori-tutup #navigation .category-nav .category-list {
+            clip-path: inset(0 0 100% 0);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: clip-path .5s cubic-bezier(.22, 1, .36, 1), opacity .35s ease, visibility 0s linear .5s !important;
+        }
+
+        #main.main-sebelah-kategori {
+            transition: width .5s cubic-bezier(.22, 1, .36, 1), margin-left .5s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        body.kategori-tutup #main.main-sebelah-kategori {
+            width: 100%;
+            margin-left: 0;
+        }
+
+        body.kategori-init #navigation .category-list,
+        body.kategori-init #navigation .category-header i,
+        body.kategori-init #main {
+            transition: none !important;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        #navigation .category-nav .category-header i,
+        #navigation .category-nav .category-list,
+        #main.main-sebelah-kategori {
+            transition: none !important;
+        }
+    }
+    </style>
+    <script>
+    (function() {
+        var KEY = 'kategoriTutup';
+        var head = document.querySelector('#navigation .category-header');
+        var nav = document.querySelector('#navigation .category-nav');
+        if (!head || !nav) return;
+        var main = document.getElementById('main');
+        var bisaLebar = main && main.classList.contains('main-sebelah-kategori');
+
+        head.setAttribute('role', 'button');
+        head.setAttribute('tabindex', '0');
+
+        function desktop() {
+            return window.innerWidth >= 992;
+        }
+
+        function lebarkan(on) {
+            var els = document.querySelectorAll('#store *');
+            for (var i = 0; i < els.length; i++) {
+                var el = els[i];
+                if (on) {
+                    if (el.dataset.mwAsli !== undefined) continue;
+                    if (/^(IMG|SVG|CANVAS|VIDEO)$/i.test(el.tagName)) continue;
+                    var mw = getComputedStyle(el).maxWidth;
+                    if (mw !== 'none' && mw.slice(-2) === 'px' && parseFloat(mw) >= 600) {
+                        el.dataset.mwAsli = el.style.maxWidth || '';
+                        el.style.setProperty('max-width', '100%', 'important');
+                    }
+                } else if (el.dataset.mwAsli !== undefined) {
+                    el.style.removeProperty('max-width');
+                    if (el.dataset.mwAsli) el.style.maxWidth = el.dataset.mwAsli;
+                    delete el.dataset.mwAsli;
+                }
+            }
+        }
+
+        function terapkan(tutup) {
+            document.body.classList.toggle('kategori-tutup', tutup);
+            head.setAttribute('aria-expanded', String(!tutup));
+            if (bisaLebar) lebarkan(tutup && desktop());
+        }
+
+        function tersimpan() {
+            try {
+                return localStorage.getItem(KEY) === '1';
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function simpan(tutup) {
+            try {
+                localStorage.setItem(KEY, tutup ? '1' : '0');
+            } catch (e) {}
+        }
+
+        function toggle() {
+            if (!desktop()) return;
+            var tutup = !document.body.classList.contains('kategori-tutup');
+            simpan(tutup);
+            terapkan(tutup);
+        }
+
+        head.addEventListener('click', toggle);
+        head.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggle();
+            }
+        });
+
+        window.addEventListener('resize', function() {
+            terapkan(tersimpan());
+        });
+
+        document.body.classList.add('kategori-init');
+        terapkan(tersimpan());
+        requestAnimationFrame(function() {
+            requestAnimationFrame(function() {
+                document.body.classList.remove('kategori-init');
+            });
+        });
+    })();
+    </script>
+    @endif
+
+    <style>
+    /* tombol foto profil: sedikit lebih kecil supaya tidak terpotong lingkaran */
+    .foto-wrap .foto-menu {
+        gap: 6px !important;
+    }
+
+    .foto-wrap .foto-menu button {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        font-size: 14px !important;
+    }
+
+    .foto-wrap .foto-menu button i {
+        font-size: 14px !important;
+    }
+    </style><!-- ===== END KATEGORI BISA DILIPAT ===== -->
+    <!-- ===== KONTEN SELEBAR LAYAR DI HP/TABLET (main-lebar-hp) ===== -->
+    <style>
+    @media (max-width: 991px) {
+
+        #main,
+        #main.main-sebelah-kategori {
+            float: none !important;
+            display: block !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            margin-left: 0 !important;
+            min-height: 0 !important;
+            box-sizing: border-box;
+        }
+
+        #main #store,
+        #main #store>.row {
+            width: 100%;
+            max-width: 100%;
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        /* kartu dan form tidak boleh lebih lebar dari layar */
+        #main #store input,
+        #main #store select,
+        #main #store textarea {
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* tabel lebar (riwayat belanja) bisa digeser ke samping */
+        .tabel-geser {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+    }
+    </style>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var tabel = document.querySelectorAll('#main table');
+        Array.prototype.forEach.call(tabel, function(t) {
+            if (t.closest('.table-responsive') || t.closest('.tabel-geser')) return;
+            var w = document.createElement('div');
+            w.className = 'tabel-geser';
+            t.parentNode.insertBefore(w, t);
+            w.appendChild(t);
+        });
+    });
+    </script>
+    <!-- ===== END KONTEN SELEBAR LAYAR DI HP/TABLET ===== -->
+    <!-- ===== HAMBURGER: DIAM + ZOOM SAAT HOVER (hamburger-zoom-v1) ===== -->
+    <style>
+    /* diam: tanpa putar, goyang, atau kilau */
+    html body .category-header i,
+    html body .menu-header i,
+    html body .kategori-icon-anim,
+    html body #header .nav-toggle-btn i,
+    html body #header .nav-toggle-btn i.fa-bars,
+    html body #header .nav-toggle-btn i.fa-times,
+    html body.kategori-tutup #navigation .category-nav .category-header i,
+    html body #navigation .category-nav .category-header i {
+        display: inline-block !important;
+        animation: none !important;
+        transform: none !important;
+        filter: none !important;
+        transition: transform .25s ease !important;
+    }
+
+    /* ikon panel: putih polos (kilau emas dimatikan) */
+    html body .category-header i,
+    html body .menu-header i {
+        background: none !important;
+        -webkit-text-fill-color: #fff !important;
+        color: #fff !important;
+    }
+
+    /* hover / disentuh: zoom halus */
+    html body .category-header:hover i,
+    html body .menu-header:hover i,
+    html body .category-header:active i,
+    html body .menu-header:active i,
+    html body #header .nav-toggle-btn:hover i,
+    html body #header .nav-toggle-btn:active i,
+    html body.kategori-tutup #navigation .category-nav .category-header:hover i,
+    html body #navigation .category-nav .category-header:hover i {
+        animation: none !important;
+        transform: scale(1.2) !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        html body .category-header i,
+        html body .menu-header i,
+        html body #header .nav-toggle-btn i {
+            transition: none !important;
+        }
+    }
+    </style>
+    <!-- ===== END HAMBURGER: DIAM + ZOOM ===== -->
+    <!-- ===== MENU HP: TAP DI MANA SAJA UNTUK TUTUP + HAMBURGER SMOOTH (menu-hp-smooth-v1) ===== -->
+    <style>
+    @media (max-width: 991px) {
+
+        html body #header .nav-toggle-btn.nav-toggle-btn i,
+        html body #header .nav-toggle-btn.nav-toggle-btn i.fa-bars,
+        html body #header .nav-toggle-btn.nav-toggle-btn i.fa-times {
+            position: relative;
+            display: inline-block !important;
+            width: 20px;
+            height: 14px;
+            font-size: 0 !important;
+            line-height: 0 !important;
+            vertical-align: middle;
+            animation: none !important;
+            background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat !important;
+            transform: scale(1) !important;
+            transition: background-size .3s ease, transform .2s ease !important;
+        }
+
+        html body #header .nav-toggle-btn.nav-toggle-btn i::before,
+        html body #header .nav-toggle-btn.nav-toggle-btn i::after {
+            content: "" !important;
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            border-radius: 2px;
+            background: currentColor;
+            transition: top .3s ease, transform .45s cubic-bezier(.65, 0, .35, 1);
+        }
+
+        html body #header .nav-toggle-btn.nav-toggle-btn i::before {
+            top: 0;
+        }
+
+        html body #header .nav-toggle-btn.nav-toggle-btn i::after {
+            top: 12px;
+        }
+
+        html body #header .nav-toggle-btn.nav-toggle-btn i.fa-times {
+            background-size: 0 2px !important;
+        }
+
+        html body #header .nav-toggle-btn.nav-toggle-btn i.fa-times::before {
+            top: 6px;
+            transform: rotate(45deg);
+        }
+
+        html body #header .nav-toggle-btn.nav-toggle-btn i.fa-times::after {
+            top: 6px;
+            transform: rotate(-45deg);
+        }
+
+        /* Warna ikon X saja: oranye */
+        html body #header .nav-toggle-btn.nav-toggle-btn i.fa-times::before,
+        html body #header .nav-toggle-btn.nav-toggle-btn i.fa-times::after {
+            background-color: #ff6600 !important;
+        }
+
+        html body #header .nav-toggle-btn.nav-toggle-btn:active i {
+            transform: scale(.85) !important;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        html body #header .nav-toggle-btn.nav-toggle-btn i,
+        html body #header .nav-toggle-btn.nav-toggle-btn i::before,
+        html body #header .nav-toggle-btn.nav-toggle-btn i::after {
+            transition: none !important;
+        }
+    }
+    </style>
+    <script>
+    (function() {
+        var btn = document.querySelector('.nav-toggle-btn');
+        var panel = document.getElementById('responsive-nav');
+        if (!btn || !panel) return;
+        var ico = btn.querySelector('i');
+
+        function terbuka() {
+            return window.innerWidth <= 991 && !!ico && ico.classList.contains('fa-times');
+        }
+
+        function tutup() {
+            if (terbuka()) btn.click();
+        }
+
+        // tap di luar panel (dan di luar tombol hamburger) = tutup
+        /* menu-hp-tap-luar-v2 */
+        document.addEventListener('click', function(e) {
+            if (!terbuka()) return;
+            if (btn.contains(e.target)) return;
+            if (e.target.closest && e.target.closest('.category-nav, .menu-nav')) return;
+            tutup();
+        }, true);
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') tutup();
+        });
+    })();
+    </script>
+    <!-- ===== END MENU HP: TAP DI MANA SAJA UNTUK TUTUP + HAMBURGER SMOOTH ===== -->
+    <!-- SAFE-MOBILE-MUTUAL-TOGGLE-START -->
+    <script>
+    (function() {
+        function isMobile() {
+            return window.innerWidth <= 767;
+        }
+
+        function tutupKartuAtasBackend() {
+            document.querySelectorAll('header.topbar .navbar-collapse').forEach(function(el) {
+                el.classList.remove('dd-buka');
+            });
+            document.querySelectorAll('#notifDropdown, .notif-dropdown').forEach(function(el) {
+                el.classList.remove('show');
+            });
+        }
+
+        function tutupSidebarBackend() {
+            var mw = document.getElementById('main-wrapper');
+            if (mw) mw.classList.remove('show-sidebar');
+            document.body.classList.remove('show-sidebar');
+            document.querySelectorAll('.hamburger-btn').forEach(function(btn) {
+                btn.classList.remove('is-active');
+            });
+        }
+
+        function tutupDropdownCustomer() {
+            document.querySelectorAll('#header .header-btns > li.dropdown').forEach(function(li) {
+                li.classList.remove('open');
+            });
+        }
+
+        function tutupNavCustomer() {
+            var nav = document.getElementById('responsive-nav');
+            if (nav) {
+                nav.classList.remove('nav-buka');
+                nav.classList.remove('open');
+            }
+            document.body.classList.remove('nav-buka');
+        }
+
+        document.addEventListener('click', function(e) {
+            if (!isMobile()) return;
+
+            if (e.target.closest('.hamburger-btn')) {
+                tutupKartuAtasBackend();
+                return;
+            }
+
+            if (e.target.closest(
+                    'header.topbar .topbartoggler, .notif-bell-wrapper, [class*="profile-pic"]')) {
+                tutupSidebarBackend();
+                return;
+            }
+
+            if (e.target.closest('.nav-toggle-btn')) {
+                tutupDropdownCustomer();
+                return;
+            }
+
+            if (e.target.closest(
+                    '#header .header-btns > li.dropdown .dropdown-toggle, #header .header-btns > li.dropdown > a'
+                )) {
+                tutupNavCustomer();
+            }
+        }, true);
+    })();
+    </script>
+    <!-- SAFE-MOBILE-MUTUAL-TOGGLE-END -->
 </body>
 
 </html>

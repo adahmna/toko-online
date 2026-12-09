@@ -39,7 +39,7 @@ class PesananController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'status_pesanan'    => 'required',
+            'status_pesanan'    => 'nullable|string',
             'ekspedisi'         => 'nullable|string|max:100',
             'layanan_ekspedisi' => 'nullable|string|max:100',
             'no_resi'           => 'nullable|string|max:100',
@@ -53,6 +53,8 @@ class PesananController extends Controller
         try {
             $pesanan = \Illuminate\Support\Facades\DB::transaction(function () use ($request, $id, $statusBaru, $gagalRegex) {
                 $pesanan = Pesanan::where('id', $id)->lockForUpdate()->firstOrFail();
+
+                $statusBaru = \App\Support\AlurStatusPesanan::tentukanStatus($pesanan, $statusBaru, $request->no_resi);
 
                 $lamaGagal = (bool) preg_match($gagalRegex, (string) $pesanan->status);
                 $baruGagal = (bool) preg_match($gagalRegex, $statusBaru);

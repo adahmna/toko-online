@@ -64,6 +64,7 @@
         margin-top: 60px;
     }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/anim3d.css') }}">
 </head>
 
 <body>
@@ -86,6 +87,9 @@
     <script src="{{ asset('frontend/js/jquery.min.js') }}"></script>
     <script src="{{ asset('frontend/js/bootstrap.min.js') }}"></script>
 
+    <script src="{{ asset('js/scroll-reveal.js') }}"></script>
+    @include('partials.flash-toast')
+    <script src="{{ asset('js/anim3d.js') }}" defer></script>
 </body>
 
 </html>

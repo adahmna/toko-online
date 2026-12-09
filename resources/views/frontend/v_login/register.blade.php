@@ -1,10 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Daftar Akun | BSI CYBER STORE</title>
+
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('image/icon_univ_bsi.png') }}">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -25,11 +26,14 @@
         display: flex;
     }
 
-    /* ---------- Panel kiri: brand & ilustrasi ---------- */
+    /* Panel kiri */
     .brand-panel {
         flex: 1 1 46%;
         position: relative;
-        background: linear-gradient(155deg, #ff7a3d 0%, #f2541c 55%, #d63c0e 100%);
+        background: linear-gradient(155deg,
+                #ff7a3d 0%,
+                #f2541c 55%,
+                #d63c0e 100%);
         color: #fff;
         display: flex;
         flex-direction: column;
@@ -124,7 +128,7 @@
         font-size: 0.8rem;
     }
 
-    /* ---------- Panel kanan: form ---------- */
+    /* Panel kanan */
     .form-panel {
         flex: 1 1 54%;
         display: flex;
@@ -232,7 +236,8 @@
         font-size: 1rem;
         cursor: pointer;
         margin-top: 8px;
-        transition: background 0.15s ease, transform 0.15s ease;
+        transition: background 0.15s ease,
+            transform 0.15s ease;
     }
 
     .btn-submit:hover {
@@ -281,6 +286,7 @@
         color: #f2541c;
     }
 
+    /* Responsif */
     @media (max-width: 860px) {
         .brand-panel {
             display: none;
@@ -290,53 +296,134 @@
             flex: 1 1 100%;
         }
     }
-    </style>
+
+    /* Perbaikan tampilan mobile */
+    @media (max-width: 767.98px) {
+        .login-card {
+            height: auto !important;
+            min-height: 0 !important;
+            overflow: visible !important;
+            padding-bottom: 30px !important;
+        }
+
+        .foot-link {
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            position: relative !important;
+            margin: 22px 0 10px !important;
+            text-align: center !important;
+            z-index: 20 !important;
+        }
+
+        .foot-link a {
+            display: inline-block !important;
+            color: #f2541c !important;
+            font-weight: 700 !important;
+            text-decoration: underline !important;
+        }
+    }
+    
+        /* Tombol pindah Login dan Register */
+        .account-switch {
+            text-align: center;
+            margin-top: 22px;
+            margin-bottom: 15px;
+            color: #8a8078;
+            font-size: 0.9rem;
+        }
+
+        .btn-account-switch {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 13px 16px;
+            margin-top: 12px;
+            border: 1.5px solid #f2541c;
+            border-radius: 10px;
+            background: #fff;
+            color: #f2541c;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-account-switch:hover {
+            background: #f2541c;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+</style>
 </head>
 
 <body>
-
     <div class="login-shell">
 
+        <!-- Panel brand -->
         <div class="brand-panel">
-            <img src="{{ asset('image/logo.png') }}" alt="logo BSI" class="brand-logo">
+            <img src="{{ asset('image/logo.png') }}" alt="Logo BSI" class="brand-logo">
+
             <h1>Gabung sekarang,<br>belanja jadi lebih mudah.</h1>
-            <p>Buat akun customer buat nikmatin belanja lebih cepat, pantau pesanan,
-                dan dapetin penawaran spesial di BSI Cyber Store.</p>
+
+            <p>
+                Buat akun customer buat nikmatin belanja lebih cepat,
+                pantau pesanan, dan dapetin penawaran spesial di BSI Cyber Store.
+            </p>
 
             <div class="brand-perks">
+
                 <div class="perk">
-                    <div class="icon"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="icon">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+
                     <div class="txt">
                         <strong>Checkout Kilat</strong>
                         <small>Data kamu tersimpan, belanja tanpa ribet</small>
                     </div>
                 </div>
+
                 <div class="perk">
-                    <div class="icon"><i class="fa-solid fa-truck-fast"></i></div>
+                    <div class="icon">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+
                     <div class="txt">
                         <strong>Lacak Pesanan</strong>
                         <small>Pantau status kirim kapan aja</small>
                     </div>
                 </div>
+
                 <div class="perk">
-                    <div class="icon"><i class="fa-solid fa-tags"></i></div>
+                    <div class="icon">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+
                     <div class="txt">
                         <strong>Promo Eksklusif</strong>
                         <small>Penawaran khusus buat member</small>
                     </div>
                 </div>
+
             </div>
         </div>
 
+        <!-- Form register -->
         <div class="form-panel">
             <div class="login-card">
 
                 <a href="{{ route('beranda') }}" class="back-link">
-                    <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Kembali ke Beranda
                 </a>
 
                 <h2>Daftar Akun Customer</h2>
-                <p class="sub">Sudah punya akun? Langsung login aja.</p>
+
+                <p class="sub">
+                    Sudah punya akun? Langsung login aja.
+                </p>
 
                 @if ($errors->any())
                 <div class="alert-box">
@@ -353,44 +440,70 @@
 
                     <div class="field-wrap">
                         <label class="field-label">Nama Lengkap</label>
+
                         <i class="fa-regular fa-user leading"></i>
+
                         <input type="text" name="nama" value="{{ old('nama') }}" placeholder="Nama lengkap kamu">
                     </div>
 
                     <div class="field-wrap">
                         <label class="field-label">Email</label>
+
                         <i class="fa-regular fa-envelope leading"></i>
+
                         <input type="text" name="email" value="{{ old('email') }}" placeholder="nama@email.com">
                     </div>
 
                     <div class="field-wrap">
                         <label class="field-label">No. Handphone</label>
+
                         <i class="fa-solid fa-phone leading"></i>
+
                         <input type="text" name="hp" value="{{ old('hp') }}" placeholder="08xxxxxxxxxx">
                     </div>
 
                     <div class="field-wrap">
                         <label class="field-label">Password</label>
+
                         <i class="fa-solid fa-lock leading"></i>
+
                         <input type="password" name="password" id="password_field" placeholder="Buat password">
-                        <i class="fa-solid fa-eye toggle-eye" onclick="togglePw('password_field', this)"></i>
-                        <span class="field-hint">Min. 4 karakter, kombinasi huruf besar, kecil, angka & simbol</span>
+
+                        <i class="fa-solid fa-eye toggle-eye" onclick="togglePw('password_field', this)">
+                        </i>
+
+                        <span class="field-hint">
+                            Min. 4 karakter, kombinasi huruf besar, kecil, angka & simbol
+                        </span>
                     </div>
 
                     <div class="field-wrap">
                         <label class="field-label">Konfirmasi Password</label>
+
                         <i class="fa-solid fa-lock leading"></i>
+
                         <input type="password" name="password_confirmation" id="password_confirm_field"
                             placeholder="Ulangi password">
-                        <i class="fa-solid fa-eye toggle-eye" onclick="togglePw('password_confirm_field', this)"></i>
+
+                        <i class="fa-solid fa-eye toggle-eye" onclick="togglePw('password_confirm_field', this)">
+                        </i>
                     </div>
 
-                    <button type="submit" class="btn-submit">Daftar Sekarang</button>
+                    <button type="submit" class="btn-submit">
+                        Daftar Sekarang
+                    </button>
                 </form>
 
-                <p class="foot-link">
-                    Sudah punya akun? <a href="{{ route('customer.login') }}">Login di sini</a>
-                </p>
+<div class="account-switch">
+    Sudah punya akun?
+    <a href="{{ route('customer.login') }}" class="btn-account-switch">
+        <i class="fa-solid fa-right-to-bracket"></i>
+        &nbsp; Login Customer
+    </a>
+</div>
+
+                
+
             </div>
         </div>
 
@@ -398,19 +511,22 @@
 
     <script>
     function togglePw(fieldId, icon) {
-        const f = document.getElementById(fieldId);
-        if (f.type === 'password') {
-            f.type = 'text';
+        const field = document.getElementById(fieldId);
+
+        if (field.type === 'password') {
+            field.type = 'text';
             icon.classList.remove('fa-eye');
             icon.classList.add('fa-eye-slash');
         } else {
-            f.type = 'password';
+            field.type = 'password';
             icon.classList.remove('fa-eye-slash');
             icon.classList.add('fa-eye');
         }
     }
     </script>
 
+    <script src="{{ asset('js/scroll-reveal.js') }}"></script>
 </body>
 
 </html>
+

@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 use App\Models\User;
 use App\Models\LamaranKerja;
 
@@ -29,6 +31,18 @@ class LoginController extends Controller
             'email'    => ['required', 'email'],
             'password' => ['required'],
         ]);
+
+        $maxAttempts  = 3;
+        $decaySeconds = 900; // 15 menit
+        $key = Str::lower(trim($credentials['email'])) . '|' . $request->ip();
+
+        // 1. Cek lockout SEBELUM verifikasi password
+        if (RateLimiter::tooManyAttempts($key, $maxAttempts)) {
+            return back()->withErrors([
+                'email' => 'Terlalu banyak percobaan login. Coba lagi dalam '
+                    . $this->formatSisaWaktu(RateLimiter::availableIn($key)) . '.',
+            ])->onlyInput('email');
+        }
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
@@ -61,16 +75,37 @@ class LoginController extends Controller
                 ])->onlyInput('email');
             }
 
+            // Lolos semua pengecekan -> reset counter
+            RateLimiter::clear($key);
+
             if ($role === '2') {
-                return redirect()->intended(route('beranda'));
+                $request->session()->forget('url.intended');
+                return redirect()->route('beranda');
             }
 
             return redirect()->route('backend.beranda');
         }
 
-        return back()->withErrors([
-            'email' => 'Email atau password salah.',
-        ])->onlyInput('email');
+        // 2. Gagal: catat percobaan
+        RateLimiter::hit($key, $decaySeconds);
+        $sisa = $maxAttempts - RateLimiter::attempts($key);
+
+        if ($sisa <= 0) {
+            $pesan = 'Terlalu banyak percobaan login. Akun dikunci selama '
+                . $this->formatSisaWaktu(RateLimiter::availableIn($key)) . '.';
+        } else {
+            $pesan = "Email atau password salah. Sisa percobaan: {$sisa}.";
+        }
+
+        return back()->withErrors(['email' => $pesan])->onlyInput('email');
+    }
+
+    private function formatSisaWaktu(int $detik): string
+    {
+        if ($detik >= 60) {
+            return ceil($detik / 60) . ' menit';
+        }
+        return $detik . ' detik';
     }
 
     private function batalkanLogin(Request $request)

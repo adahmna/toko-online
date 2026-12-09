@@ -48,6 +48,7 @@
         font-size: 13px;
     }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/anim3d.css') }}">
 </head>
 
 <body>
@@ -80,6 +81,8 @@
             <button type="submit">Perbarui Password</button>
         </form>
     </div>
+    <script src="{{ asset('js/scroll-reveal.js') }}"></script>
+    <script src="{{ asset('js/anim3d.js') }}" defer></script>
 </body>
 
 </html>

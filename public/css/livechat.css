@@ -258,3 +258,5 @@
 
 .lc-cancel-now { display:block; width:100%; margin-top:10px; padding:9px; border:0; border-radius:8px; background:#e0452b; color:#fff; font-weight:600; cursor:pointer; }
 .lc-cancel-now:disabled { opacity:.6; cursor:default; }
+
+.lc-menu .lc-ic-vid{background:#7e57c2;color:#fff}

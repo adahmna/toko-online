@@ -292,795 +292,1227 @@
     /* ===== END HAMBURGER ANIMATION ===== */
     </style>
     <link href="{{ asset('css/admin-mobile.css') }}" rel="stylesheet">
-<style>
-@media (max-width: 767px) {
-    .notif-bell-wrapper {
-        position: static !important;
-    }
-    #notifDropdown.notif-dropdown {
-        position: fixed !important;
-        top: 70px !important;
-        left: 10px !important;
-        right: 10px !important;
-        width: auto !important;
-        min-width: 0 !important;
-        max-width: none !important;
-        margin: 0 !important;
-        transform: none !important;
-    }
-    #notifDropdown .notif-body {
-        max-height: 55vh;
-        overflow-y: auto;
-    }
-}
-</style>
-<style>
-@media (max-width: 767px) {
-    .card-body {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-    }
-    .card-body table {
-        font-size: 12px;
-    }
-    .card-body table th,
-    .card-body table td {
-        padding: 6px 8px !important;
-    }
-}
-</style>
-<style>
-@media (max-width: 767px) {
-    .produk-thumb {
-        width: 38px !important;
-        height: 38px !important;
-        object-fit: cover;
-    }
-    .produk-meta {
-        font-size: 11px !important;
-        line-height: 1.3 !important;
-        margin: 0 !important;
-    }
-    .card-body table {
-        width: 100%;
-        font-size: 12px;
-    }
-    .card-body table th,
-    .card-body table td {
-        padding: 6px 4px !important;
-    }
-    .card-body table td.text-right,
-    .card-body table td.text-center,
-    .card-body table th.text-right,
-    .card-body table th.text-center {
-        white-space: nowrap;
-    }
-    .card-body table td > div[style*="display:flex"] {
-        gap: 6px !important;
-        min-width: 110px;
-    }
-    .ringkasan-table {
-        width: 100% !important;
-    }
-    .ringkasan-table td {
-        white-space: nowrap;
-    }
-}
-</style>
-<style>
-@media (max-width: 767px) {
-    .info-row {
-        display: block !important;
-    }
-    .info-block,
-    .info-block.text-right {
-        text-align: left !important;
-        width: 100% !important;
-        margin-bottom: 14px;
-    }
-}
-</style>
-<style>
-@media (max-width: 767px) {
-    .detail-pesanan-card {
-        padding: 16px 12px !important;
-        overflow-x: auto;
-    }
-    .produk-table {
-        width: 100% !important;
-        font-size: 11.5px !important;
-    }
-    .produk-table th,
-    .produk-table td {
-        padding: 8px 4px !important;
-        vertical-align: middle;
-    }
-    .produk-table td.text-right,
-    .produk-table td.text-center,
-    .produk-table th.text-right,
-    .produk-table th.text-center {
-        white-space: nowrap !important;
-    }
-    .produk-table .produk-thumb {
-        width: 32px !important;
-        height: 32px !important;
-    }
-    .produk-table .produk-meta {
-        display: none !important;
-    }
-    .produk-table td > div[style*="display:flex"] {
-        gap: 6px !important;
-    }
-}
-</style>
-<style>
-.topbar,
-header.topbar,
-#main-wrapper > header {
-    position: -webkit-sticky !important;
-    position: sticky !important;
-    top: 0 !important;
-    z-index: 1030 !important;
-    width: 100% !important;
-}
-</style>
-<style>
-header.topbar {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    width: 100% !important;
-    z-index: 1030 !important;
-}
-.page-wrapper {
-}
-@media (max-width: 767px) {
-    .page-wrapper {
-        margin-left: 0 !important;
-    }
-}
-</style>
-<style>
-header.topbar {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    width: 100% !important;
-    z-index: 1030 !important;
-}
-.page-wrapper {
-    padding-top: var(--topbar-h, 64px) !important;
-    margin-top: 0 !important;
-}
-</style>
-<style>
-:root { --kurang: 40px; }
-.page-wrapper {
-    padding-top: calc(var(--topbar-h, 64px) - var(--kurang)) !important;
-}
-@media (max-width: 767px) {
-    .left-sidebar {
-        position: fixed !important;
-        top: var(--topbar-h, 64px) !important;
-        bottom: 0 !important;
-        height: auto !important;
-        padding-top: 0 !important;
-        overflow-y: auto !important;
-        z-index: 1020 !important;
-    }
-    .left-sidebar .scroll-sidebar {
-        height: auto !important;
-        padding-top: 0 !important;
-    }
-}
-</style>
-<style>
-/* ===== SIDEBAR HP: latar diam, hanya menu yang bergerak ===== */
-@media (max-width: 767px) {
-    .left-sidebar {
-        left: 0 !important;
-        transform: none !important;
-        transition: none !important;
-        background: #1f2630 !important;
-        visibility: hidden;
-        opacity: 0;
-    }
-    #main-wrapper.show-sidebar .left-sidebar {
-        visibility: visible;
-        opacity: 1;
-    }
-    .left-sidebar #sidebarnav > li,
-    .left-sidebar .sidebar-nav > ul > li {
-        opacity: 0;
-        transform: translateX(-28px);
-        transition: opacity .35s ease, transform .35s ease;
-    }
-    #main-wrapper.show-sidebar .left-sidebar #sidebarnav > li,
-    #main-wrapper.show-sidebar .left-sidebar .sidebar-nav > ul > li {
-        opacity: 1;
-        transform: none;
-    }
-    #main-wrapper.show-sidebar .left-sidebar #sidebarnav > li:nth-child(1) { transition-delay: .05s; }
-    #main-wrapper.show-sidebar .left-sidebar #sidebarnav > li:nth-child(2) { transition-delay: .10s; }
-    #main-wrapper.show-sidebar .left-sidebar #sidebarnav > li:nth-child(3) { transition-delay: .15s; }
-    #main-wrapper.show-sidebar .left-sidebar #sidebarnav > li:nth-child(4) { transition-delay: .20s; }
-    #main-wrapper.show-sidebar .left-sidebar #sidebarnav > li:nth-child(5) { transition-delay: .25s; }
-    #main-wrapper.show-sidebar .left-sidebar #sidebarnav > li:nth-child(6) { transition-delay: .30s; }
-    #main-wrapper.show-sidebar .left-sidebar #sidebarnav > li:nth-child(7) { transition-delay: .35s; }
-    #main-wrapper.show-sidebar .left-sidebar #sidebarnav > li:nth-child(8) { transition-delay: .40s; }
-}
+    <style>
+    @media (max-width: 767px) {
+        .notif-bell-wrapper {
+            position: static !important;
+        }
 
-/* ===== LOADING HALAMAN ===== */
-.preloader { display: none !important; }
-#pageLoader {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(18, 24, 33, .92);
-    backdrop-filter: blur(4px);
-    opacity: 1;
-    visibility: visible;
-    transition: opacity .35s ease, visibility .35s ease;
-    animation: pl-failsafe 0s linear 10s forwards;
-}
-#pageLoader.pl-hide { opacity: 0; visibility: hidden; pointer-events: none; }
-@keyframes pl-failsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
-.pl-box { text-align: center; }
-.pl-ring {
-    position: relative;
-    width: 84px;
-    height: 84px;
-    margin: 0 auto 18px;
-}
-.pl-ring::before, .pl-ring::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    border: 4px solid transparent;
-}
-.pl-ring::before {
-    border-top-color: #27a9e3;
-    border-right-color: #27a9e3;
-    animation: pl-spin 1s linear infinite;
-}
-.pl-ring::after {
-    inset: 12px;
-    border-bottom-color: #7c5cff;
-    border-left-color: #7c5cff;
-    animation: pl-spin 1.4s linear infinite reverse;
-}
-.pl-dot {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 14px;
-    height: 14px;
-    margin: -7px 0 0 -7px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #27a9e3, #7c5cff);
-    animation: pl-pulse 1s ease-in-out infinite;
-}
-.pl-text {
-    color: #e8eef5;
-    font-size: 13px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    animation: pl-fade 1.4s ease-in-out infinite;
-}
-@keyframes pl-spin { to { transform: rotate(360deg); } }
-@keyframes pl-pulse { 0%, 100% { transform: scale(.7); opacity: .7; } 50% { transform: scale(1.3); opacity: 1; } }
-@keyframes pl-fade { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
-</style>
-<style>
-html, body {
-    overflow-x: clip !important;
-    overflow-y: visible !important;
-    height: auto !important;
-}
-header.topbar {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    width: 100% !important;
-    z-index: 1030 !important;
-}
-</style>
-<style>
-/* scroll-konten-hp */
-@media (max-width: 767px) {
-    html, body {
-        height: 100% !important;
-        overflow: hidden !important;
-    }
-    body .page-wrapper {
-        position: fixed !important;
-        top: var(--topbar-h, 64px) !important;
-        left: 0 !important;
-        right: 0 !important;
-        bottom: 0 !important;
-        margin: 0 !important;
-        padding-top: 0 !important;
-        overflow-y: auto !important;
-        overflow-x: hidden !important;
-        -webkit-overflow-scrolling: touch;
-    }
-}
+        #notifDropdown.notif-dropdown {
+            position: fixed !important;
+            top: 70px !important;
+            left: 10px !important;
+            right: 10px !important;
+            width: auto !important;
+            min-width: 0 !important;
+            max-width: none !important;
+            margin: 0 !important;
+            transform: none !important;
+        }
 
-/* ===== LOADING MEWAH (sama dengan customer) ===== */
-#pageLoader {
-    flex-direction: column !important;
-    background: radial-gradient(circle at 50% 40%, #1f2736 0%, #0b0f17 72%) !important;
-    backdrop-filter: none !important;
-    transition: opacity .5s ease, visibility .5s ease !important;
-}
-.pl-logo {
-    position: relative;
-    width: 128px;
-    height: 128px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.pl-logo::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: conic-gradient(from 0deg, transparent 0deg, #F8694A 120deg, #ffd27a 200deg, transparent 300deg);
-    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
-            mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
-    animation: plSpin 1.4s linear infinite;
-}
-.pl-logo::after {
-    content: "";
-    position: absolute;
-    inset: 10px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 210, 122, .25);
-    animation: plSpin 3s linear infinite reverse;
-}
-.pl-logo img {
-    width: 74px;
-    height: auto;
-    border-radius: 12px;
-    animation: plGlow 1.8s ease-in-out infinite;
-}
-.pl-brand {
-    margin-top: 26px;
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 6px;
-    text-transform: uppercase;
-    background: linear-gradient(90deg, #b88a3b 0%, #ffe9a8 40%, #F8694A 60%, #b88a3b 100%);
-    background-size: 220% auto;
-    -webkit-background-clip: text;
-            background-clip: text;
-    -webkit-text-fill-color: transparent;
-            color: transparent;
-    animation: plShine 2.4s linear infinite;
-}
-.pl-sub {
-    margin-top: 8px;
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: rgba(232, 238, 245, .55);
-}
-.pl-bar {
-    position: relative;
-    width: 150px;
-    height: 3px;
-    margin-top: 22px;
-    border-radius: 3px;
-    overflow: hidden;
-    background: rgba(255, 255, 255, .1);
-}
-.pl-bar::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -45%;
-    width: 45%;
-    height: 100%;
-    border-radius: 3px;
-    background: linear-gradient(90deg, transparent, #F8694A, #ffd27a);
-    animation: plBar 1.3s ease-in-out infinite;
-}
-@keyframes plSpin { to { transform: rotate(360deg); } }
-@keyframes plGlow {
-    0%, 100% { filter: drop-shadow(0 0 4px rgba(248, 105, 74, .35)); transform: scale(.96); }
-    50%      { filter: drop-shadow(0 0 16px rgba(255, 210, 122, .8)); transform: scale(1.04); }
-}
-@keyframes plShine { to { background-position: -220% center; } }
-@keyframes plBar { to { left: 100%; } }
-</style>
-<style>
-/* perbaikan-titik3 */
-@media (max-width: 767px) {
+        #notifDropdown .notif-body {
+            max-height: 55vh;
+            overflow-y: auto;
+        }
+    }
+    </style>
+    <style>
+    @media (max-width: 767px) {
+        .card-body {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .card-body table {
+            font-size: 12px;
+        }
+
+        .card-body table th,
+        .card-body table td {
+            padding: 6px 8px !important;
+        }
+    }
+    </style>
+    <style>
+    @media (max-width: 767px) {
+        .produk-thumb {
+            width: 38px !important;
+            height: 38px !important;
+            object-fit: cover;
+        }
+
+        .produk-meta {
+            font-size: 11px !important;
+            line-height: 1.3 !important;
+            margin: 0 !important;
+        }
+
+        .card-body table {
+            width: 100%;
+            font-size: 12px;
+        }
+
+        .card-body table th,
+        .card-body table td {
+            padding: 6px 4px !important;
+        }
+
+        .card-body table td.text-right,
+        .card-body table td.text-center,
+        .card-body table th.text-right,
+        .card-body table th.text-center {
+            white-space: nowrap;
+        }
+
+        .card-body table td>div[style*="display:flex"] {
+            gap: 6px !important;
+            min-width: 110px;
+        }
+
+        .ringkasan-table {
+            width: 100% !important;
+        }
+
+        .ringkasan-table td {
+            white-space: nowrap;
+        }
+    }
+    </style>
+    <style>
+    @media (max-width: 767px) {
+        .info-row {
+            display: block !important;
+        }
+
+        .info-block,
+        .info-block.text-right {
+            text-align: left !important;
+            width: 100% !important;
+            margin-bottom: 14px;
+        }
+    }
+    </style>
+    <style>
+    @media (max-width: 767px) {
+        .detail-pesanan-card {
+            padding: 16px 12px !important;
+            overflow-x: auto;
+        }
+
+        .produk-table {
+            width: 100% !important;
+            font-size: 11.5px !important;
+        }
+
+        .produk-table th,
+        .produk-table td {
+            padding: 8px 4px !important;
+            vertical-align: middle;
+        }
+
+        .produk-table td.text-right,
+        .produk-table td.text-center,
+        .produk-table th.text-right,
+        .produk-table th.text-center {
+            white-space: nowrap !important;
+        }
+
+        .produk-table .produk-thumb {
+            width: 32px !important;
+            height: 32px !important;
+        }
+
+        .produk-table .produk-meta {
+            display: none !important;
+        }
+
+        .produk-table td>div[style*="display:flex"] {
+            gap: 6px !important;
+        }
+    }
+    </style>
+    <style>
+    .topbar,
+    header.topbar,
+    #main-wrapper>header {
+        position: -webkit-sticky !important;
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 1030 !important;
+        width: 100% !important;
+    }
+    </style>
+    <style>
     header.topbar {
         position: fixed !important;
         top: 0 !important;
         left: 0 !important;
         right: 0 !important;
-        z-index: 1050 !important;
+        width: 100% !important;
+        z-index: 1030 !important;
     }
-    header.topbar .navbar-collapse,
-    header.topbar .navbar-nav,
-    header.topbar .topbartoggler {
-        position: relative;
-        z-index: 1051;
+
+    @media (max-width: 767px) {
+        .page-wrapper {
+            margin-left: 0 !important;
+        }
     }
-    body .page-wrapper {
-        z-index: 1 !important;
-    }
-    .left-sidebar {
-        z-index: 1040 !important;
-    }
-}
-</style>
-<style>
-/* titik3-manual */
-@media (max-width: 767px) {
-    header.topbar .navbar-collapse {
-        display: none !important;
-    }
-    header.topbar .navbar-collapse.dd-buka {
-        display: flex !important;
-        position: absolute !important;
-        top: 100% !important;
+    </style>
+    <style>
+    header.topbar {
+        position: fixed !important;
+        top: 0 !important;
         left: 0 !important;
         right: 0 !important;
-        height: auto !important;
-        justify-content: flex-end;
+        width: 100% !important;
+        z-index: 1030 !important;
+    }
+
+    .page-wrapper {
+        padding-top: var(--topbar-h, 64px) !important;
+        margin-top: 0 !important;
+    }
+    </style>
+    <style>
+    :root {
+        --kurang: 40px;
+    }
+
+    .page-wrapper {
+        padding-top: calc(var(--topbar-h, 64px) - var(--kurang)) !important;
+    }
+
+    @media (max-width: 767px) {
+        .left-sidebar {
+            position: fixed !important;
+            top: var(--topbar-h, 64px) !important;
+            bottom: 0 !important;
+            height: auto !important;
+            padding-top: 0 !important;
+            overflow-y: auto !important;
+            z-index: 1020 !important;
+        }
+
+        .left-sidebar .scroll-sidebar {
+            height: auto !important;
+            padding-top: 0 !important;
+        }
+    }
+    </style>
+    <style>
+    /* ===== SIDEBAR HP: latar diam, hanya menu yang bergerak ===== */
+    @media (max-width: 767px) {
+        .left-sidebar {
+            left: 0 !important;
+            transform: none !important;
+            transition: none !important;
+            background: #1f2630 !important;
+            visibility: hidden;
+            opacity: 0;
+        }
+
+        #main-wrapper.show-sidebar .left-sidebar {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .left-sidebar #sidebarnav>li,
+        .left-sidebar .sidebar-nav>ul>li {
+            opacity: 0;
+            transform: translateX(-28px);
+            transition: opacity .35s ease, transform .35s ease;
+        }
+
+        #main-wrapper.show-sidebar .left-sidebar #sidebarnav>li,
+        #main-wrapper.show-sidebar .left-sidebar .sidebar-nav>ul>li {
+            opacity: 1;
+            transform: none;
+        }
+
+        #main-wrapper.show-sidebar .left-sidebar #sidebarnav>li:nth-child(1) {
+            transition-delay: .10s;
+        }
+
+        #main-wrapper.show-sidebar .left-sidebar #sidebarnav>li:nth-child(2) {
+            transition-delay: .25s;
+        }
+
+        #main-wrapper.show-sidebar .left-sidebar #sidebarnav>li:nth-child(3) {
+            transition-delay: .40s;
+        }
+
+        #main-wrapper.show-sidebar .left-sidebar #sidebarnav>li:nth-child(4) {
+            transition-delay: .55s;
+        }
+
+        #main-wrapper.show-sidebar .left-sidebar #sidebarnav>li:nth-child(5) {
+            transition-delay: .70s;
+        }
+
+        #main-wrapper.show-sidebar .left-sidebar #sidebarnav>li:nth-child(6) {
+            transition-delay: .85s;
+        }
+
+        #main-wrapper.show-sidebar .left-sidebar #sidebarnav>li:nth-child(7) {
+            transition-delay: 1.00s;
+        }
+
+        #main-wrapper.show-sidebar .left-sidebar #sidebarnav>li:nth-child(8) {
+            transition-delay: 1.15s;
+        }
+    }
+
+    /* ===== LOADING HALAMAN ===== */
+    .preloader {
+        display: none !important;
+    }
+
+    #pageLoader {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
         align-items: center;
-        padding: 8px 16px !important;
-        background: #11161d !important;
-        box-shadow: 0 6px 14px rgba(0, 0, 0, .35);
-        z-index: 1052 !important;
+        justify-content: center;
+        background: rgba(18, 24, 33, .92);
+        backdrop-filter: blur(4px);
+        opacity: 1;
+        visibility: visible;
+        transition: opacity .35s ease, visibility .35s ease;
+        animation: pl-failsafe 0s linear 10s forwards;
     }
-    header.topbar .topbartoggler {
+
+    #pageLoader.pl-hide {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    @keyframes pl-failsafe {
+        to {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+    }
+
+    .pl-box {
+        text-align: center;
+    }
+
+    .pl-ring {
         position: relative;
-        z-index: 1053 !important;
-        pointer-events: auto !important;
+        width: 84px;
+        height: 84px;
+        margin: 0 auto 18px;
     }
-}
-</style>
-<style>
-/* titik3-kartu */
-@media (max-width: 767px) {
-    header.topbar .topbartoggler,
-    header.topbar .topbartoggler:focus,
-    header.topbar .topbartoggler:active,
-    header.topbar .topbartoggler:hover {
+
+    .pl-ring::before,
+    .pl-ring::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 4px solid transparent;
+    }
+
+    .pl-ring::before {
+        border-top-color: #27a9e3;
+        border-right-color: #27a9e3;
+        animation: pl-spin 1s linear infinite;
+    }
+
+    .pl-ring::after {
+        inset: 12px;
+        border-bottom-color: #7c5cff;
+        border-left-color: #7c5cff;
+        animation: pl-spin 1.4s linear infinite reverse;
+    }
+
+    .pl-dot {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 14px;
+        height: 14px;
+        margin: -7px 0 0 -7px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #27a9e3, #7c5cff);
+        animation: pl-pulse 1s ease-in-out infinite;
+    }
+
+    .pl-text {
+        color: #e8eef5;
+        font-size: 13px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        animation: pl-fade 1.4s ease-in-out infinite;
+    }
+
+    @keyframes pl-spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    @keyframes pl-pulse {
+
+        0%,
+        100% {
+            transform: scale(.7);
+            opacity: .7;
+        }
+
+        50% {
+            transform: scale(1.3);
+            opacity: 1;
+        }
+    }
+
+    @keyframes pl-fade {
+
+        0%,
+        100% {
+            opacity: .45;
+        }
+
+        50% {
+            opacity: 1;
+        }
+    }
+    </style>
+    <style>
+    html,
+    body {
+        overflow-x: clip !important;
+        overflow-y: visible !important;
+        height: auto !important;
+    }
+
+    header.topbar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        z-index: 1030 !important;
+    }
+    </style>
+    <style>
+    /* scroll-konten-hp */
+    @media (max-width: 767px) {
+
+        html,
+        body {
+            height: 100% !important;
+            overflow: hidden !important;
+        }
+
+        body .page-wrapper {
+            position: fixed !important;
+            top: var(--topbar-h, 64px) !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            margin: 0 !important;
+            padding-top: 0 !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            -webkit-overflow-scrolling: touch;
+        }
+    }
+
+    /* ===== LOADING MEWAH (sama dengan customer) ===== */
+    #pageLoader {
+        flex-direction: column !important;
+        background: radial-gradient(circle at 50% 40%, #1f2736 0%, #0b0f17 72%) !important;
+        backdrop-filter: none !important;
+        transition: opacity .5s ease, visibility .5s ease !important;
+    }
+
+    .pl-logo {
+        position: relative;
+        width: 128px;
+        height: 128px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .pl-logo::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: conic-gradient(from 0deg, transparent 0deg, #F8694A 120deg, #ffd27a 200deg, transparent 300deg);
+        -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+        mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+        animation: plSpin 1.4s linear infinite;
+    }
+
+    .pl-logo::after {
+        content: "";
+        position: absolute;
+        inset: 10px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 210, 122, .25);
+        animation: plSpin 3s linear infinite reverse;
+    }
+
+    .pl-logo img {
+        width: 74px;
+        height: auto;
+        border-radius: 12px;
+        animation: plGlow 1.8s ease-in-out infinite;
+    }
+
+    .pl-brand {
+        margin-top: 26px;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 6px;
+        text-transform: uppercase;
+        background: linear-gradient(90deg, #b88a3b 0%, #ffe9a8 40%, #F8694A 60%, #b88a3b 100%);
+        background-size: 220% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        animation: plShine 2.4s linear infinite;
+    }
+
+    .pl-sub {
+        margin-top: 8px;
+        font-size: 11px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: rgba(232, 238, 245, .55);
+    }
+
+    .pl-bar {
+        position: relative;
+        width: 150px;
+        height: 3px;
+        margin-top: 22px;
+        border-radius: 3px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, .1);
+    }
+
+    .pl-bar::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -45%;
+        width: 45%;
+        height: 100%;
+        border-radius: 3px;
+        background: linear-gradient(90deg, transparent, #F8694A, #ffd27a);
+        animation: plBar 1.3s ease-in-out infinite;
+    }
+
+    @keyframes plSpin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    @keyframes plGlow {
+
+        0%,
+        100% {
+            filter: drop-shadow(0 0 4px rgba(248, 105, 74, .35));
+            transform: scale(.96);
+        }
+
+        50% {
+            filter: drop-shadow(0 0 16px rgba(255, 210, 122, .8));
+            transform: scale(1.04);
+        }
+    }
+
+    @keyframes plShine {
+        to {
+            background-position: -220% center;
+        }
+    }
+
+    @keyframes plBar {
+        to {
+            left: 100%;
+        }
+    }
+    </style>
+    <style>
+    /* perbaikan-titik3 */
+    @media (max-width: 767px) {
+        header.topbar {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            z-index: 1050 !important;
+        }
+
+        header.topbar .navbar-collapse,
+        header.topbar .navbar-nav,
+        header.topbar .topbartoggler {
+            position: relative;
+            z-index: 1051;
+        }
+
+        body .page-wrapper {
+            z-index: 1 !important;
+        }
+
+        .left-sidebar {
+            z-index: 1040 !important;
+        }
+    }
+    </style>
+    <style>
+    /* titik3-manual */
+    @media (max-width: 767px) {
+        header.topbar .navbar-collapse {
+            display: none !important;
+        }
+
+        header.topbar .navbar-collapse.dd-buka {
+            display: flex !important;
+            position: absolute !important;
+            top: 100% !important;
+            left: 0 !important;
+            right: 0 !important;
+            height: auto !important;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 8px 16px !important;
+            background: #11161d !important;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, .35);
+            z-index: 1052 !important;
+        }
+
+        header.topbar .topbartoggler {
+            position: relative;
+            z-index: 1053 !important;
+            pointer-events: auto !important;
+        }
+    }
+    </style>
+    <style>
+    /* titik3-kartu */
+    @media (max-width: 767px) {
+
+        header.topbar .topbartoggler,
+        header.topbar .topbartoggler:focus,
+        header.topbar .topbartoggler:active,
+        header.topbar .topbartoggler:hover {
+            background: transparent !important;
+            box-shadow: none !important;
+            outline: none !important;
+            color: #fff !important;
+        }
+
+        html body header.topbar .navbar-collapse.dd-buka {
+            display: flex !important;
+            position: fixed !important;
+            top: calc(var(--topbar-h, 62px) + 8px) !important;
+            right: 10px !important;
+            left: auto !important;
+            width: auto !important;
+            height: auto !important;
+            align-items: center !important;
+            gap: 16px;
+            padding: 8px 16px !important;
+            background: #1f2630 !important;
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 14px !important;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, .45) !important;
+            z-index: 1052 !important;
+            animation: ddTurun .25s ease both;
+        }
+
+        header.topbar .navbar-collapse.dd-buka .navbar-nav {
+            flex-direction: row !important;
+            align-items: center;
+            margin: 0 !important;
+        }
+    }
+
+    @keyframes ddTurun {
+        from {
+            opacity: 0;
+            transform: translateY(-8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+    </style>
+    <style>
+    /* notif-lebar-hp */
+    @media (max-width: 767px) {
+        html body header.topbar .navbar-collapse.dd-buka {
+            padding: 6px 12px !important;
+            gap: 12px !important;
+            border-radius: 12px !important;
+        }
+
+        html body header.topbar .notif-bell-wrapper {
+            position: static !important;
+        }
+
+        html body #notifDropdown.notif-dropdown {
+            position: fixed !important;
+            top: calc(var(--topbar-h, 62px) + 64px) !important;
+            left: 10px !important;
+            right: 10px !important;
+            width: auto !important;
+            min-width: 0 !important;
+            max-width: none !important;
+            margin: 0 !important;
+            transform: none !important;
+            z-index: 1060 !important;
+            border-radius: 12px !important;
+        }
+
+        html body #notifDropdown .notif-body {
+            max-height: 55vh !important;
+            overflow-y: auto !important;
+        }
+
+        html body #notifDropdown .notif-header span.mark-read,
+        html body #notifDropdown .notif-header a {
+            white-space: nowrap;
+        }
+    }
+    </style>
+    <style>
+    /* notif-samakan-profil */
+    @media (max-width: 767px) {
+        html body header.topbar #notifDropdown.notif-dropdown {
+            left: auto !important;
+            right: 10px !important;
+            width: 280px !important;
+            max-width: calc(100vw - 20px) !important;
+        }
+    }
+
+    /* titik3-warna-tetap */
+    html body header.topbar .navbar-header a.topbartoggler,
+    html body header.topbar .navbar-header a.topbartoggler:hover,
+    html body header.topbar .navbar-header a.topbartoggler:focus,
+    html body header.topbar .navbar-header a.topbartoggler:focus-visible,
+    html body header.topbar .navbar-header a.topbartoggler:active,
+    html body header.topbar .navbar-header a.topbartoggler.collapsed,
+    html body header.topbar .navbar-header a.topbartoggler[aria-expanded="true"],
+    html body header.topbar .navbar-header a.topbartoggler[aria-expanded="false"] {
         background: transparent !important;
+        background-color: transparent !important;
         box-shadow: none !important;
         outline: none !important;
         color: #fff !important;
+        -webkit-tap-highlight-color: transparent !important;
     }
-    html body header.topbar .navbar-collapse.dd-buka {
-        display: flex !important;
-        position: fixed !important;
-        top: calc(var(--topbar-h, 62px) + 8px) !important;
-        right: 10px !important;
-        left: auto !important;
-        width: auto !important;
-        height: auto !important;
-        align-items: center !important;
-        gap: 16px;
-        padding: 8px 16px !important;
-        background: #1f2630 !important;
-        border: 1px solid rgba(255, 255, 255, .08);
+
+    html body header.topbar .navbar-header a.topbartoggler i,
+    html body header.topbar .navbar-header a.topbartoggler:active i,
+    html body header.topbar .navbar-header a.topbartoggler:focus i {
+        color: #fff !important;
+        background: transparent !important;
+    }
+
+    html body header.topbar .navbar-header a.topbartoggler .waves-ripple {
+        display: none !important;
+    }
+    </style>
+    <!-- ADMIN-GLOW-CSS-START -->
+    <style>
+    :root {
+        --ag-1: #27a9e3;
+        --ag-2: #7c5cff;
+        --ag-ease: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    @keyframes agUp {
+        from {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    @keyframes agSlide {
+        from {
+            opacity: 0;
+            transform: translateX(-14px);
+        }
+
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    @keyframes agPop {
+        from {
+            opacity: 0;
+            transform: translateY(-6px) scale(.98);
+        }
+
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    @keyframes agFlow {
+        to {
+            background-position: 200% 0;
+        }
+    }
+
+    /* ----- latar halaman ----- */
+    body,
+    .page-wrapper {
+        background: linear-gradient(180deg, #eef2f7 0%, #f7f9fc 100%) !important;
+    }
+
+    /* ----- topbar: garis gradasi bergerak ----- */
+    header.topbar {
+        box-shadow: 0 4px 18px rgba(0, 0, 0, .25);
+    }
+
+    header.topbar::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2px;
+        background: linear-gradient(90deg, var(--ag-1), var(--ag-2), var(--ag-1));
+        background-size: 200% 100%;
+        animation: agFlow 6s linear infinite;
+        pointer-events: none;
+    }
+
+    /* ----- sidebar ----- */
+    @media (min-width: 768px) {
+        .left-sidebar {
+            background: linear-gradient(180deg, #1b2330 0%, #141a25 100%) !important;
+            box-shadow: 4px 0 24px rgba(0, 0, 0, .18);
+        }
+    }
+
+    .sidebar-nav .sidebar-link {
+        transition: background .25s ease, box-shadow .25s ease, padding-left .25s ease;
+    }
+
+    .sidebar-nav .sidebar-link i {
+        transition: transform .25s ease;
+    }
+
+    .sidebar-nav .sidebar-link:hover {
+        background: rgba(39, 169, 227, .13) !important;
+        box-shadow: inset 3px 0 0 var(--ag-1);
+    }
+
+    .sidebar-nav .sidebar-link:hover i {
+        transform: scale(1.18);
+    }
+
+    .sidebar-nav .sidebar-link.active,
+    .sidebar-nav #sidebarnav>.sidebar-item.selected>.sidebar-link {
+        background: linear-gradient(90deg, var(--ag-1), #4f8cff) !important;
+        box-shadow: 0 6px 16px rgba(39, 169, 227, .35);
+    }
+
+    .sidebar-nav .has-arrow::after {
+        transition: transform .3s ease;
+    }
+
+    /* submenu: item masuk bergantian saat dibuka */
+    .sidebar-nav .first-level.in>li,
+    .sidebar-nav .first-level.show>li {
+        animation: agSlide .35s var(--ag-ease) both;
+    }
+
+    .sidebar-nav .first-level.in>li:nth-child(1),
+    .sidebar-nav .first-level.show>li:nth-child(1) {
+        animation-delay: .04s;
+    }
+
+    .sidebar-nav .first-level.in>li:nth-child(2),
+    .sidebar-nav .first-level.show>li:nth-child(2) {
+        animation-delay: .09s;
+    }
+
+    .sidebar-nav .first-level.in>li:nth-child(3),
+    .sidebar-nav .first-level.show>li:nth-child(3) {
+        animation-delay: .14s;
+    }
+
+    .sidebar-nav .first-level.in>li:nth-child(4),
+    .sidebar-nav .first-level.show>li:nth-child(4) {
+        animation-delay: .19s;
+    }
+
+    .sidebar-nav .first-level.in>li:nth-child(5),
+    .sidebar-nav .first-level.show>li:nth-child(5) {
+        animation-delay: .24s;
+    }
+
+    /* ----- judul halaman ----- */
+    .page-titles .text-themecolor {
+        background: linear-gradient(90deg, var(--ag-1), var(--ag-2));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent !important;
+        font-weight: 700;
+    }
+
+    /* ----- kartu ----- */
+    .page-wrapper .card {
+        border-top-width: 0 !important;
+        border-right-width: 0 !important;
+        border-bottom-width: 0 !important;
         border-radius: 14px !important;
-        box-shadow: 0 10px 28px rgba(0, 0, 0, .45) !important;
-        z-index: 1052 !important;
-        animation: ddTurun .25s ease both;
+        box-shadow: 0 6px 22px rgba(31, 45, 61, .07) !important;
+        transition: transform .3s var(--ag-ease), box-shadow .3s ease;
     }
-    header.topbar .navbar-collapse.dd-buka .navbar-nav {
-        flex-direction: row !important;
-        align-items: center;
-        margin: 0 !important;
+
+    .page-wrapper .card:not(:has(table)):not(:has(form)):hover {
+        transform: translateY(-5px);
+        box-shadow: 0 14px 34px rgba(31, 45, 61, .15) !important;
     }
-}
-@keyframes ddTurun {
-    from { opacity: 0; transform: translateY(-8px); }
-    to   { opacity: 1; transform: none; }
-}
-</style>
-<style>
-/* notif-lebar-hp */
-@media (max-width: 767px) {
-    html body header.topbar .navbar-collapse.dd-buka {
-        padding: 6px 12px !important;
-        gap: 12px !important;
+
+    .page-wrapper .card-header:first-child {
+        border-radius: 14px 14px 0 0 !important;
+    }
+
+    .page-wrapper .alert {
         border-radius: 12px !important;
     }
-    html body header.topbar .notif-bell-wrapper {
-        position: static !important;
+
+    /* ----- tombol, tabel, input ----- */
+    .page-wrapper .btn {
+        border-radius: 10px;
+        transition: transform .2s ease, box-shadow .2s ease;
     }
-    html body #notifDropdown.notif-dropdown {
-        position: fixed !important;
-        top: calc(var(--topbar-h, 62px) + 64px) !important;
-        left: 10px !important;
-        right: 10px !important;
-        width: auto !important;
-        min-width: 0 !important;
-        max-width: none !important;
-        margin: 0 !important;
-        transform: none !important;
-        z-index: 1060 !important;
-        border-radius: 12px !important;
+
+    .page-wrapper .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, .15);
     }
-    html body #notifDropdown .notif-body {
-        max-height: 55vh !important;
-        overflow-y: auto !important;
+
+    .page-wrapper .table tbody tr {
+        transition: background .2s ease;
     }
-    html body #notifDropdown .notif-header span.mark-read,
-    html body #notifDropdown .notif-header a {
-        white-space: nowrap;
+
+    .page-wrapper .table tbody tr:hover {
+        background: rgba(39, 169, 227, .07);
     }
-}
-</style>
-<style>
-/* notif-samakan-profil */
-@media (max-width: 767px) {
-    html body header.topbar #notifDropdown.notif-dropdown {
-        left: auto !important;
-        right: 10px !important;
-        width: 280px !important;
-        max-width: calc(100vw - 20px) !important;
+
+    .page-wrapper .form-control {
+        border-radius: 10px;
+        transition: box-shadow .2s ease, border-color .2s ease;
     }
-}
-/* titik3-warna-tetap */
-html body header.topbar .navbar-header a.topbartoggler,
-html body header.topbar .navbar-header a.topbartoggler:hover,
-html body header.topbar .navbar-header a.topbartoggler:focus,
-html body header.topbar .navbar-header a.topbartoggler:focus-visible,
-html body header.topbar .navbar-header a.topbartoggler:active,
-html body header.topbar .navbar-header a.topbartoggler.collapsed,
-html body header.topbar .navbar-header a.topbartoggler[aria-expanded="true"],
-html body header.topbar .navbar-header a.topbartoggler[aria-expanded="false"] {
-    background: transparent !important;
-    background-color: transparent !important;
-    box-shadow: none !important;
-    outline: none !important;
-    color: #fff !important;
-    -webkit-tap-highlight-color: transparent !important;
-}
-html body header.topbar .navbar-header a.topbartoggler i,
-html body header.topbar .navbar-header a.topbartoggler:active i,
-html body header.topbar .navbar-header a.topbartoggler:focus i {
-    color: #fff !important;
-    background: transparent !important;
-}
-html body header.topbar .navbar-header a.topbartoggler .waves-ripple {
-    display: none !important;
-}
-</style>
-<!-- ADMIN-GLOW-CSS-START -->
-<style>
-:root { --ag-1: #27a9e3; --ag-2: #7c5cff; --ag-ease: cubic-bezier(.22, 1, .36, 1); }
 
-@keyframes agUp    { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-@keyframes agSlide { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
-@keyframes agPop   { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
-@keyframes agFlow  { to { background-position: 200% 0; } }
+    .page-wrapper .form-control:focus {
+        border-color: var(--ag-1);
+        box-shadow: 0 0 0 3px rgba(39, 169, 227, .2);
+    }
 
-/* ----- latar halaman ----- */
-body, .page-wrapper { background: linear-gradient(180deg, #eef2f7 0%, #f7f9fc 100%) !important; }
+    /* ----- dropdown notifikasi ----- */
+    .notif-dropdown.show {
+        animation: agPop .25s var(--ag-ease) both;
+    }
 
-/* ----- topbar: garis gradasi bergerak ----- */
-header.topbar { box-shadow: 0 4px 18px rgba(0, 0, 0, .25); }
-header.topbar::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
-    background: linear-gradient(90deg, var(--ag-1), var(--ag-2), var(--ag-1));
-    background-size: 200% 100%; animation: agFlow 6s linear infinite; pointer-events: none;
-}
+    /* ----- konten muncul bertahap saat halaman dibuka ----- */
+    .page-wrapper .container-fluid>.page-titles,
+    .page-wrapper .container-fluid> :not(.row) {
+        animation: agUp .6s var(--ag-ease) both;
+    }
 
-/* ----- sidebar ----- */
-@media (min-width: 768px) {
-    .left-sidebar { background: linear-gradient(180deg, #1b2330 0%, #141a25 100%) !important; box-shadow: 4px 0 24px rgba(0, 0, 0, .18); }
-}
-.sidebar-nav .sidebar-link { transition: background .25s ease, box-shadow .25s ease, padding-left .25s ease; }
-.sidebar-nav .sidebar-link i { transition: transform .25s ease; }
-.sidebar-nav .sidebar-link:hover { background: rgba(39, 169, 227, .13) !important; box-shadow: inset 3px 0 0 var(--ag-1); }
-.sidebar-nav .sidebar-link:hover i { transform: scale(1.18); }
-.sidebar-nav .sidebar-link.active,
-.sidebar-nav #sidebarnav > .sidebar-item.selected > .sidebar-link {
-    background: linear-gradient(90deg, var(--ag-1), #4f8cff) !important;
-    box-shadow: 0 6px 16px rgba(39, 169, 227, .35);
-}
-.sidebar-nav .has-arrow::after { transition: transform .3s ease; }
+    .page-wrapper .container-fluid>.row:not(.page-titles)>[class*="col-"] {
+        animation: agUp .6s var(--ag-ease) both;
+        animation-delay: calc(var(--i, 0) * 70ms);
+    }
 
-/* submenu: item masuk bergantian saat dibuka */
-.sidebar-nav .first-level.in > li,
-.sidebar-nav .first-level.show > li { animation: agSlide .35s var(--ag-ease) both; }
-.sidebar-nav .first-level.in > li:nth-child(1), .sidebar-nav .first-level.show > li:nth-child(1) { animation-delay: .04s; }
-.sidebar-nav .first-level.in > li:nth-child(2), .sidebar-nav .first-level.show > li:nth-child(2) { animation-delay: .09s; }
-.sidebar-nav .first-level.in > li:nth-child(3), .sidebar-nav .first-level.show > li:nth-child(3) { animation-delay: .14s; }
-.sidebar-nav .first-level.in > li:nth-child(4), .sidebar-nav .first-level.show > li:nth-child(4) { animation-delay: .19s; }
-.sidebar-nav .first-level.in > li:nth-child(5), .sidebar-nav .first-level.show > li:nth-child(5) { animation-delay: .24s; }
+    .container-fluid>.row>[class*="col-"]:nth-child(1) {
+        --i: 1;
+    }
 
-/* ----- judul halaman ----- */
-.page-titles .text-themecolor {
-    background: linear-gradient(90deg, var(--ag-1), var(--ag-2));
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent; color: transparent !important; font-weight: 700;
-}
+    .container-fluid>.row>[class*="col-"]:nth-child(2) {
+        --i: 2;
+    }
 
-/* ----- kartu ----- */
-.page-wrapper .card {
-    border-top-width: 0 !important; border-right-width: 0 !important; border-bottom-width: 0 !important;
-    border-radius: 14px !important;
-    box-shadow: 0 6px 22px rgba(31, 45, 61, .07) !important;
-    transition: transform .3s var(--ag-ease), box-shadow .3s ease;
-}
-.page-wrapper .card:not(:has(table)):not(:has(form)):hover {
-    transform: translateY(-5px);
-    box-shadow: 0 14px 34px rgba(31, 45, 61, .15) !important;
-}
-.page-wrapper .card-header:first-child { border-radius: 14px 14px 0 0 !important; }
-.page-wrapper .alert { border-radius: 12px !important; }
+    .container-fluid>.row>[class*="col-"]:nth-child(3) {
+        --i: 3;
+    }
 
-/* ----- tombol, tabel, input ----- */
-.page-wrapper .btn { border-radius: 10px; transition: transform .2s ease, box-shadow .2s ease; }
-.page-wrapper .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0, 0, 0, .15); }
-.page-wrapper .table tbody tr { transition: background .2s ease; }
-.page-wrapper .table tbody tr:hover { background: rgba(39, 169, 227, .07); }
-.page-wrapper .form-control { border-radius: 10px; transition: box-shadow .2s ease, border-color .2s ease; }
-.page-wrapper .form-control:focus { border-color: var(--ag-1); box-shadow: 0 0 0 3px rgba(39, 169, 227, .2); }
+    .container-fluid>.row>[class*="col-"]:nth-child(4) {
+        --i: 4;
+    }
 
-/* ----- dropdown notifikasi ----- */
-.notif-dropdown.show { animation: agPop .25s var(--ag-ease) both; }
+    .container-fluid>.row>[class*="col-"]:nth-child(5) {
+        --i: 5;
+    }
 
-/* ----- konten muncul bertahap saat halaman dibuka ----- */
-.page-wrapper .container-fluid > .page-titles,
-.page-wrapper .container-fluid > :not(.row) { animation: agUp .6s var(--ag-ease) both; }
-.page-wrapper .container-fluid > .row:not(.page-titles) > [class*="col-"] {
-    animation: agUp .6s var(--ag-ease) both;
-    animation-delay: calc(var(--i, 0) * 70ms);
-}
-.container-fluid > .row > [class*="col-"]:nth-child(1)  { --i: 1; }
-.container-fluid > .row > [class*="col-"]:nth-child(2)  { --i: 2; }
-.container-fluid > .row > [class*="col-"]:nth-child(3)  { --i: 3; }
-.container-fluid > .row > [class*="col-"]:nth-child(4)  { --i: 4; }
-.container-fluid > .row > [class*="col-"]:nth-child(5)  { --i: 5; }
-.container-fluid > .row > [class*="col-"]:nth-child(6)  { --i: 6; }
-.container-fluid > .row > [class*="col-"]:nth-child(7)  { --i: 7; }
-.container-fluid > .row > [class*="col-"]:nth-child(8)  { --i: 8; }
-.container-fluid > .row > [class*="col-"]:nth-child(9)  { --i: 9; }
-.container-fluid > .row > [class*="col-"]:nth-child(10) { --i: 10; }
+    .container-fluid>.row>[class*="col-"]:nth-child(6) {
+        --i: 6;
+    }
 
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-}
-</style>
-<!-- ADMIN-GLOW-CSS-END -->
-<!-- ADMIN-MOBILE-FIX-CSS-START -->
-<style>
-/* ===== BERANDA: konten di tengah-tengah (HP + desktop) ===== */
-.is-beranda { --jarak: 16px; }
+    .container-fluid>.row>[class*="col-"]:nth-child(7) {
+        --i: 7;
+    }
 
-.is-beranda .page-wrapper .container-fluid {
-    display: flex !important;
-    flex-direction: column;
-    min-height: calc(100vh - var(--topbar-h, 64px) - 70px);
-    padding-top: 0 !important;
-}
+    .container-fluid>.row>[class*="col-"]:nth-child(8) {
+        --i: 8;
+    }
 
-.is-beranda .page-wrapper .page-titles {
-    margin: 0 !important;
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-    min-height: 0 !important;
-    flex: 0 0 auto;
-}
+    .container-fluid>.row>[class*="col-"]:nth-child(9) {
+        --i: 9;
+    }
 
-.is-beranda .page-wrapper .container-fluid > .page-titles + * {
-    margin-top: auto !important;
-}
-.is-beranda .page-wrapper .container-fluid > :last-child {
-    margin-bottom: auto !important;
-}
+    .container-fluid>.row>[class*="col-"]:nth-child(10) {
+        --i: 10;
+    }
 
-.is-beranda .page-wrapper .container-fluid > .row:not(.page-titles) > [class*="col-"] {
-    margin-bottom: var(--jarak) !important;
-}
-.is-beranda .page-wrapper .container-fluid > .row:not(.page-titles) {
-    margin-bottom: 4px;
-}
+    @media (prefers-reduced-motion: reduce) {
 
-@media (max-width: 767px) {
+        *,
+        *::before,
+        *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
+    </style>
+    <!-- ADMIN-GLOW-CSS-END -->
+    <!-- ADMIN-MOBILE-FIX-CSS-START -->
+    <style>
+    /* ===== BERANDA: konten di tengah-tengah (HP + desktop) ===== */
+    .is-beranda {
+        --jarak: 16px;
+    }
+
     .is-beranda .page-wrapper .container-fluid {
-        min-height: calc(100vh - var(--topbar-h, 64px) - 60px);
-    }
-}
-</style>
-<!-- ADMIN-MOBILE-FIX-CSS-END -->
-<!-- SIDEBAR-ANIM-START -->
-<style>
-/* Animasi item sidebar saat hamburger diklik (desktop = sama kayak HP) */
-@keyframes sbItemIn {
-    from { opacity: 0; transform: translateX(-28px); }
-    to   { opacity: 1; transform: none; }
-}
-.sb-anim .left-sidebar #sidebarnav > li {
-    animation: sbItemIn .35s ease both;
-}
-.sb-anim .left-sidebar #sidebarnav > li:nth-child(1) { animation-delay: .05s; }
-.sb-anim .left-sidebar #sidebarnav > li:nth-child(2) { animation-delay: .10s; }
-.sb-anim .left-sidebar #sidebarnav > li:nth-child(3) { animation-delay: .15s; }
-.sb-anim .left-sidebar #sidebarnav > li:nth-child(4) { animation-delay: .20s; }
-.sb-anim .left-sidebar #sidebarnav > li:nth-child(5) { animation-delay: .25s; }
-.sb-anim .left-sidebar #sidebarnav > li:nth-child(6) { animation-delay: .30s; }
-.sb-anim .left-sidebar #sidebarnav > li:nth-child(7) { animation-delay: .35s; }
-.sb-anim .left-sidebar #sidebarnav > li:nth-child(8) { animation-delay: .40s; }
-
-/* latar sidebar diam, nggak ikut bergerak */
-@media (min-width: 768px) {
-    .left-sidebar { background: #1b2330 !important; }
-}
-@media (prefers-reduced-motion: reduce) {
-    .sb-anim .left-sidebar #sidebarnav > li { animation: none !important; }
-}
-</style>
-<script>
-(function () {
-    var timer;
-    function jalan() {
-        var w = document.getElementById('main-wrapper');
-        if (!w) return;
-        w.classList.remove('sb-anim');
-        void w.offsetWidth; // restart animasi
-        w.classList.add('sb-anim');
-        clearTimeout(timer);
-        timer = setTimeout(function () { w.classList.remove('sb-anim'); }, 900);
-    }
-    document.addEventListener('click', function (e) {
-        if (e.target.closest && e.target.closest('#hamburgerToggle, .nav-toggler')) jalan();
-    });
-})();
-</script>
-<!-- SIDEBAR-ANIM-END -->
-<!-- HAMBURGER-TENGAH-START -->
-<style>
-/* Hamburger desktop: rata tengah vertikal di header */
-@media (min-width: 768px) {
-    html body header.topbar .navbar-collapse {
-        align-items: center !important;
-    }
-    html body header.topbar .navbar-nav.float-left {
-        align-items: center !important;
-    }
-    html body header.topbar .nav-link.sidebartoggler {
         display: flex !important;
-        align-items: center !important;
-        height: var(--topbar-h, 64px) !important;
+        flex-direction: column;
+        min-height: calc(100vh - var(--topbar-h, 64px) - 70px);
+        padding-top: 0 !important;
+    }
+
+    .is-beranda .page-wrapper .page-titles {
+        margin: 0 !important;
         padding-top: 0 !important;
         padding-bottom: 0 !important;
-        line-height: 1 !important;
+        min-height: 0 !important;
+        flex: 0 0 auto;
     }
-    html body header.topbar .hamburger-btn {
-        margin: 0 !important;
+
+    .is-beranda .page-wrapper .container-fluid>.page-titles+* {
+        margin-top: auto !important;
     }
+
+    .is-beranda .page-wrapper .container-fluid> :last-child {
+        margin-bottom: auto !important;
+    }
+
+    .is-beranda .page-wrapper .container-fluid>.row:not(.page-titles)>[class*="col-"] {
+        margin-bottom: var(--jarak) !important;
+    }
+
+    .is-beranda .page-wrapper .container-fluid>.row:not(.page-titles) {
+        margin-bottom: 4px;
+    }
+
+    @media (max-width: 767px) {
+        .is-beranda .page-wrapper .container-fluid {
+            min-height: calc(100vh - var(--topbar-h, 64px) - 60px);
+        }
+    }
+    </style>
+    <!-- ADMIN-MOBILE-FIX-CSS-END -->
+    <!-- SIDEBAR-ANIM-START -->
+    <style>
+    /* Animasi item sidebar saat hamburger diklik (desktop = sama kayak HP) */
+    @keyframes sbItemIn {
+        from {
+            opacity: 0;
+            transform: translateX(-28px);
+        }
+
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    .sb-anim .left-sidebar #sidebarnav>li {
+        animation: sbItemIn .35s ease both;
+    }
+
+    .sb-anim .left-sidebar #sidebarnav>li:nth-child(1) {
+        animation-delay: .10s;
+    }
+
+    .sb-anim .left-sidebar #sidebarnav>li:nth-child(2) {
+        animation-delay: .25s;
+    }
+
+    .sb-anim .left-sidebar #sidebarnav>li:nth-child(3) {
+        animation-delay: .40s;
+    }
+
+    .sb-anim .left-sidebar #sidebarnav>li:nth-child(4) {
+        animation-delay: .55s;
+    }
+
+    .sb-anim .left-sidebar #sidebarnav>li:nth-child(5) {
+        animation-delay: .70s;
+    }
+
+    .sb-anim .left-sidebar #sidebarnav>li:nth-child(6) {
+        animation-delay: .85s;
+    }
+
+    .sb-anim .left-sidebar #sidebarnav>li:nth-child(7) {
+        animation-delay: 1.00s;
+    }
+
+    .sb-anim .left-sidebar #sidebarnav>li:nth-child(8) {
+        animation-delay: 1.15s;
+    }
+
+    /* latar sidebar diam, nggak ikut bergerak */
+    @media (min-width: 768px) {
+        .left-sidebar {
+            background: #1b2330 !important;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .sb-anim .left-sidebar #sidebarnav>li {
+            animation: none !important;
+        }
+    }
+    </style>
+    <script>
+    (function() {
+        var timer;
+
+        function jalan() {
+            var w = document.getElementById('main-wrapper');
+            if (!w) return;
+            w.classList.remove('sb-anim');
+            void w.offsetWidth; // restart animasi
+            w.classList.add('sb-anim');
+            clearTimeout(timer);
+            timer = setTimeout(function() {
+                w.classList.remove('sb-anim');
+            }, 2200);
+        }
+        document.addEventListener('click', function(e) {
+            if (e.target.closest && e.target.closest('#hamburgerToggle, .nav-toggler')) jalan();
+        });
+    })();
+    </script>
+    <!-- SIDEBAR-ANIM-END -->
+    <!-- HAMBURGER-TENGAH-START -->
+    <style>
+    /* Hamburger desktop: rata tengah vertikal di header */
+    @media (min-width: 768px) {
+        html body header.topbar .navbar-collapse {
+            align-items: center !important;
+        }
+
+        html body header.topbar .navbar-nav.float-left {
+            align-items: center !important;
+        }
+
+        html body header.topbar .nav-link.sidebartoggler {
+            display: flex !important;
+            align-items: center !important;
+            height: var(--topbar-h, 64px) !important;
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+            line-height: 1 !important;
+        }
+
+        html body header.topbar .hamburger-btn {
+            margin: 0 !important;
+        }
+    }
+    </style>
+    <!-- HAMBURGER-TENGAH-END -->
+    <link rel="stylesheet" href="{{ asset('css/animasi.css') }}?v={{ filemtime(public_path('css/animasi.css')) }}">
+<style id="PROFIL-SMOOTH">
+@keyframes profilMasuk {
+  from { opacity: 0; translate: 0 -10px; scale: .95; }
+  to   { opacity: 1; translate: 0 0;     scale: 1; }
+}
+.dropdown-menu.user-dd.show {
+  transform-origin: top right;
+  animation: profilMasuk .28s cubic-bezier(.2,.8,.2,1) both !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dropdown-menu.user-dd.show { animation: none !important; }
 }
 </style>
-<!-- HAMBURGER-TENGAH-END -->
-</head>
+<style id="profil-radius-v2">
+/* kotak profil: sudut membulat seperti kotak notifikasi */
+.dropdown-menu.user-dd {
+    border-radius: 8px !important;
+    overflow: hidden !important;
+}
+
+@media (max-width: 767px) {
+    .dropdown-menu.user-dd {
+        border-radius: 12px !important;
+    }
+}
+</style><style id="notif-hp-pas-v1">
+@media (max-width: 767px) {
+    /* kartu titik tiga jadi acuan posisi yang pasti untuk kotak notifikasi */
+    html body header.topbar .navbar-collapse.dd-buka {
+        will-change: transform;
+    }
+
+    /* kotak notifikasi: tepat di bawah kartu, rata kanan */
+    html body header.topbar .navbar-collapse.dd-buka #notifDropdown.notif-dropdown {
+        position: fixed !important;
+        top: calc(100% + 8px) !important;
+        right: 0 !important;
+        left: auto !important;
+        width: 280px !important;
+        max-width: calc(100vw - 20px) !important;
+        margin: 0 !important;
+    }
+
+    /* isi dibatasi supaya footer tetap kelihatan di layar pendek */
+    html body header.topbar .navbar-collapse.dd-buka #notifDropdown .notif-body {
+        max-height: max(120px, calc(100vh - var(--topbar-h, 54px) - 250px)) !important;
+        overflow-y: auto !important;
+    }
+}
+</style></head>
 
 <body>
-<div id="pageLoader">
-    <div class="pl-logo"><img src="{{ asset('image/logo.png') }}" alt=""></div>
-    <div class="pl-brand">BSI Cyber Store</div>
-    <div class="pl-sub">Mohon tunggu sebentar</div>
-    <div class="pl-bar"></div>
-</div>
+    <div id="pageLoader">
+        <div class="pl-logo"><img src="{{ asset('image/logo.png') }}" alt=""></div>
+        <div class="pl-brand">BSI Cyber Store</div>
+        <div class="pl-sub">Mohon tunggu sebentar</div>
+        <div class="pl-bar"></div>
+    </div>
     <div class="preloader">
         <div class="lds-ripple">
             <div class="lds-pos"></div>
@@ -1153,11 +1585,11 @@ header.topbar::after {
                                     <div class="notif-tabs">
                                         <div class="notif-tab active {{ $isCustomer ? 'full-width' : '' }}"
                                             data-tab="pesanan">
-                                            🛒 {{ $tabLabel }}
+                                            <i class="fas fa-shopping-cart"></i> {{ $tabLabel }}
                                         </div>
                                         @if (!$isCustomer)
                                         <div class="notif-tab" data-tab="user">
-                                            👤 User Baru
+                                            <i class="fas fa-user"></i> User Baru
                                         </div>
                                         @endif
                                     </div>
@@ -1176,12 +1608,14 @@ header.topbar::after {
                                     <div class="notif-footer">
                                         @if ($isCustomer)
                                         <a href="{{ url('/customer/riwayat-belanja') }}">
-                                            🛍️ Pusat Riwayat Belanja
+                                            <i class="fas fa-shopping-bag"></i> Pusat Riwayat Belanja
                                         </a>
                                         @else
-                                        <a href="{{ route('backend.user.index') }}">👥 Lihat Semua User</a>
+                                        <a href="{{ route('backend.user.index') }}"><i class="fas fa-users"></i> Lihat
+                                            Semua User</a>
                                         &nbsp;&nbsp;|&nbsp;&nbsp;
-                                        <a href="{{ route('admin.pesanan.index') }}">🛍️ Semua Pesanan</a>
+                                        <a href="{{ route('admin.pesanan.index') }}"><i class="fas fa-shopping-bag"></i>
+                                            Semua Pesanan</a>
                                         @endif
                                     </div>
                                 </div>
@@ -1234,7 +1668,7 @@ header.topbar::after {
         <aside class="left-sidebar" data-sidebarbg="skin5">
             <div class="scroll-sidebar">
                 <nav class="sidebar-nav">
-                    <ul id="sidebarnav" class="p-t-30">
+                    <ul id="sidebarnav" class="p-t-0" style="padding-top:0 !important;">
 
                         <li class="sidebar-item">
                             <a class="sidebar-link waves-effect waves-dark sidebar-link"
@@ -1244,6 +1678,7 @@ header.topbar::after {
                             </a>
                         </li>
 
+                        
                         @if (!$isCustomer)
                         <li class="sidebar-item">
                             <a class="sidebar-link waves-effect waves-dark sidebar-link"
@@ -1391,7 +1826,7 @@ header.topbar::after {
                 {{-- ===== BANNER KONTAK CUSTOMER ===== --}}
                 @if ($isCustomer)
                 <div class="banner-kontak">
-                    <div class="banner-icon">🛎️</div>
+                    <div class="banner-icon">Ã°Å¸â€ºÅ½Ã¯Â¸Â</div>
                     <div class="banner-text">
                         <h6>Butuh Bantuan Seputar Pesanan?</h6>
                         <p>Tim kami siap membantu! Hubungi admin langsung via WhatsApp atau Email.</p>
@@ -1581,7 +2016,7 @@ header.topbar::after {
                                 `<div class="notif-sub">Customer: ${o.customer_name}</div>`;
                             htmlPesanan += `
                                     <div class="notif-item">
-                                        <div class="notif-title">🛒 ${o.customer_name === 'Pesanan Anda' ? 'Pesanan Anda' : 'Pesanan'} #${nomorPesanan}</div>
+                                        <div class="notif-title"><i class="fas fa-shopping-cart"></i> ${o.customer_name === 'Pesanan Anda' ? 'Pesanan Anda' : 'Pesanan'} #${nomorPesanan}</div>
                                         ${detailCustomer}
                                         <div class="notif-sub">Total: ${o.total_format} &nbsp;|&nbsp;
                                             <span class="badge badge-warning">${o.status}</span>
@@ -1601,7 +2036,7 @@ header.topbar::after {
                             data.users.forEach(function(u) {
                                 htmlUser += `
                                         <div class="notif-item">
-                                            <div class="notif-title">👤 ${u.nama}</div>
+                                            <div class="notif-title"><i class="fas fa-user"></i> ${u.nama}</div>
                                             <div class="notif-sub">Email: ${u.email}</div>
                                             <div class="notif-sub">Role: <span class="badge badge-info">${u.role}</span></div>
                                             <div class="notif-time">${u.waktu}</div>
@@ -1658,148 +2093,648 @@ header.topbar::after {
         @csrf
     </form>
 
-<script>
-(function () {
-    var bar = document.querySelector('header.topbar');
-    if (!bar) return;
-    function ukur() {
-        document.documentElement.style.setProperty('--topbar-h', bar.offsetHeight + 'px');
-    }
-    ukur();
-    window.addEventListener('load', ukur);
-    window.addEventListener('resize', ukur);
-})();
-</script>
-<script>
-(function () {
-    var loader = document.getElementById('pageLoader');
-    if (!loader) return;
-    function sembunyi() { loader.classList.add('pl-hide'); }
-    function tampil() { loader.classList.remove('pl-hide'); loader.style.animation = 'none'; setTimeout(sembunyi, 15000); }
-    if (document.readyState === 'complete') { sembunyi(); } else { window.addEventListener('load', sembunyi); }
-    window.addEventListener('pageshow', function (e) { if (e.persisted) sembunyi(); });
-    document.addEventListener('click', function (e) {
-        var a = e.target.closest ? e.target.closest('a') : null;
-        if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
-        var href = a.getAttribute('href') || '';
-        if (!href || href.charAt(0) === '#' || href.indexOf('javascript:') === 0 || a.target === '_blank' || a.hasAttribute('download') || a.hasAttribute('data-toggle')) return;
-        if (a.origin && a.origin !== location.origin) return;
-        tampil();
-    });
-    document.addEventListener('submit', function (e) { if (!e.defaultPrevented) tampil(); });
-})();
-</script>
-<script>
-(function () {
-    var bar = document.querySelector('header.topbar');
-    if (!bar) return;
-    function ukur() {
-        document.documentElement.style.setProperty('--topbar-h', bar.offsetHeight + 'px');
-    }
-    ukur();
-    window.addEventListener('load', ukur);
-    window.addEventListener('resize', ukur);
-    if (window.ResizeObserver) { new ResizeObserver(ukur).observe(bar); }
-})();
-</script>
-<script>
-/* titik3-manual */
-(function () {
-    document.addEventListener('click', function (e) {
-        var btn = e.target.closest ? e.target.closest('.topbartoggler') : null;
-        var box = document.querySelector('header.topbar .navbar-collapse');
-        if (!box) return;
-        if (btn) {
+    <script>
+    (function() {
+        var bar = document.querySelector('header.topbar');
+        if (!bar) return;
+
+        function ukur() {
+            document.documentElement.style.setProperty('--topbar-h', bar.offsetHeight + 'px');
+        }
+        ukur();
+        window.addEventListener('load', ukur);
+        window.addEventListener('resize', ukur);
+    })();
+    </script>
+    <script>
+    (function() {
+        var loader = document.getElementById('pageLoader');
+        if (!loader) return;
+
+        function sembunyi() {
+            loader.classList.add('pl-hide');
+        }
+
+        function tampil() {
+            loader.classList.remove('pl-hide');
+            loader.style.animation = 'none';
+            setTimeout(sembunyi, 15000);
+        }
+        if (document.readyState === 'complete') {
+            sembunyi();
+        } else {
+            window.addEventListener('load', sembunyi);
+        }
+        window.addEventListener('pageshow', function(e) {
+            if (e.persisted) sembunyi();
+        });
+        document.addEventListener('click', function(e) {
+            var a = e.target.closest ? e.target.closest('a') : null;
+            if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+            var href = a.getAttribute('href') || '';
+            if (!href || href.charAt(0) === '#' || href.indexOf('javascript:') === 0 || a.target ===
+                '_blank' || a.hasAttribute('download') || a.hasAttribute('data-toggle')) return;
+            if (a.origin && a.origin !== location.origin) return;
+            tampil();
+        });
+        document.addEventListener('submit', function(e) {
+            if (!e.defaultPrevented) tampil();
+        });
+    })();
+    </script>
+    <script>
+    (function() {
+        var bar = document.querySelector('header.topbar');
+        if (!bar) return;
+
+        function ukur() {
+            document.documentElement.style.setProperty('--topbar-h', bar.offsetHeight + 'px');
+        }
+        ukur();
+        window.addEventListener('load', ukur);
+        window.addEventListener('resize', ukur);
+        if (window.ResizeObserver) {
+            new ResizeObserver(ukur).observe(bar);
+        }
+    })();
+    </script>
+    <script>
+    /* titik3-manual */
+    (function() {
+        document.addEventListener('click', function(e) {
+            var btn = e.target.closest ? e.target.closest('.topbartoggler') : null;
+            var box = document.querySelector('header.topbar .navbar-collapse');
+            if (!box) return;
+            if (btn) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                box.classList.toggle('dd-buka');
+                return;
+            }
+            if (box.classList.contains('dd-buka') && !e.target.closest(
+                    'header.topbar .navbar-collapse, .notif-dropdown, .dropdown-menu')) {
+                box.classList.remove('dd-buka');
+            }
+        }, true);
+    })();
+    </script>
+    <script>
+    /* titik3-final */
+    (function() {
+        function box() {
+            return document.querySelector('header.topbar .navbar-collapse');
+        }
+
+        function buka(b) {
+            b.classList.add('dd-buka');
+        }
+
+        function tutup(b) {
+            b.classList.remove('dd-buka');
+            ['display', 'position', 'top', 'left', 'right', 'height', 'justify-content', 'align-items', 'padding',
+                'background', 'z-index'
+            ].forEach(function(p) {
+                b.style.removeProperty(p);
+            });
+        }
+
+        function toggle(e) {
+            if (window.innerWidth > 767) return;
+            var b = box();
+            if (!b) return;
             e.preventDefault();
             e.stopImmediatePropagation();
-            box.classList.toggle('dd-buka');
-            return;
-        }
-        if (box.classList.contains('dd-buka') && !e.target.closest('header.topbar .navbar-collapse, .notif-dropdown, .dropdown-menu')) {
-            box.classList.remove('dd-buka');
-        }
-    }, true);
-})();
-</script>
-<script>
-/* titik3-final */
-(function () {
-    function box() { return document.querySelector('header.topbar .navbar-collapse'); }
-    function buka(b) { b.classList.add('dd-buka'); }
-    function tutup(b) {
-        b.classList.remove('dd-buka');
-        ['display','position','top','left','right','height','justify-content','align-items','padding','background','z-index'].forEach(function (p) { b.style.removeProperty(p); });
-    }
-    function toggle(e) {
-        if (window.innerWidth > 767) return;
-        var b = box(); if (!b) return;
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        if (b.classList.contains('dd-buka')) { tutup(b); } else { buka(b); }
-    }
-    var t = document.querySelector('.topbartoggler');
-    if (t) {
-        var terakhir = 0;
-        var handler = function (e) {
-            var now = Date.now();
-            if (now - terakhir < 400) { e.preventDefault(); e.stopImmediatePropagation(); return; }
-            terakhir = now;
-            toggle(e);
-        };
-        t.addEventListener('click', handler, true);
-        t.addEventListener('touchend', handler, true);
-    }
-    document.addEventListener('click', function (e) {
-        var b = box();
-        if (!b || !b.classList.contains('dd-buka')) return;
-        if (e.target.closest('header.topbar .navbar-collapse, .topbartoggler, .notif-dropdown, .dropdown-menu')) return;
-        tutup(b);
-    }, true);
-})();
-</script>
-<!-- ADMIN-GLOW-JS-START -->
-<script>
-(function () {
-    if (!/\/backend\/beranda\/?$/.test(location.pathname)) return;
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    var re = /^(\D*?)(\d{1,3}(?:\.\d{3})+|\d+)(\D*)$/;
-
-    function hitung() {
-        document.querySelectorAll('.page-wrapper .card *').forEach(function (el) {
-            if (el.children.length || el.closest('table')) return;
-            var t = el.textContent.trim();
-            if (!t || t.length > 24 || t.indexOf(':') > -1) return;
-            var m = t.match(re);
-            if (!m) return;
-            var pre = m[1], suf = m[3], target = parseInt(m[2].replace(/\./g, ''), 10);
-            if (!isFinite(target) || target <= 0) return;
-
-            var dur = 900, start = null;
-            function step(ts) {
-                if (start === null) start = ts;
-                var p = Math.min((ts - start) / dur, 1);
-                var e = 1 - Math.pow(1 - p, 3);
-                el.textContent = p < 1
-                    ? pre + Math.round(target * e).toLocaleString('id-ID') + suf
-                    : t;
-                if (p < 1) requestAnimationFrame(step);
+            if (b.classList.contains('dd-buka')) {
+                tutup(b);
+            } else {
+                buka(b);
             }
-            el.textContent = pre + '0' + suf;
-            requestAnimationFrame(step);
-        });
+        }
+        var t = document.querySelector('.topbartoggler');
+        if (t) {
+            var terakhir = 0;
+            var handler = function(e) {
+                var now = Date.now();
+                if (now - terakhir < 400) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    return;
+                }
+                terakhir = now;
+                toggle(e);
+            };
+            t.addEventListener('click', handler, true);
+            t.addEventListener('touchend', handler, true);
+        }
+        document.addEventListener('click', function(e) {
+            var b = box();
+            if (!b || !b.classList.contains('dd-buka')) return;
+            if (e.target.closest(
+                    'header.topbar .navbar-collapse, .topbartoggler, .notif-dropdown, .dropdown-menu'))
+                return;
+            tutup(b);
+        }, true);
+    })();
+    </script>
+    <!-- ADMIN-GLOW-JS-START -->
+    <script>
+    (function() {
+        if (!/\/backend\/beranda\/?$/.test(location.pathname)) return;
+        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        var re = /^(\D*?)(\d{1,3}(?:\.\d{3})+|\d+)(\D*)$/;
+
+        function hitung() {
+            document.querySelectorAll('.page-wrapper .card *').forEach(function(el) {
+                if (el.children.length || el.closest('table')) return;
+                var t = el.textContent.trim();
+                if (!t || t.length > 24 || t.indexOf(':') > -1) return;
+                var m = t.match(re);
+                if (!m) return;
+                var pre = m[1],
+                    suf = m[3],
+                    target = parseInt(m[2].replace(/\./g, ''), 10);
+                if (!isFinite(target) || target <= 0) return;
+
+                var dur = 900,
+                    start = null;
+
+                function step(ts) {
+                    if (start === null) start = ts;
+                    var p = Math.min((ts - start) / dur, 1);
+                    var e = 1 - Math.pow(1 - p, 3);
+                    el.textContent = p < 1 ?
+                        pre + Math.round(target * e).toLocaleString('id-ID') + suf :
+                        t;
+                    if (p < 1) requestAnimationFrame(step);
+                }
+                el.textContent = pre + '0' + suf;
+                requestAnimationFrame(step);
+            });
+        }
+
+        if (document.readyState === 'complete') {
+            setTimeout(hitung, 300);
+        } else {
+            window.addEventListener('load', function() {
+                setTimeout(hitung, 300);
+            });
+        }
+    })();
+    </script>
+    <!-- ADMIN-GLOW-JS-END -->
+    <!-- ADMIN-MOBILE-FIX-JS-START -->
+    <script>
+    if (/\/backend\/beranda\/?$/.test(location.pathname)) {
+        document.body.classList.add('is-beranda');
+    }
+    </script>
+    <!-- ADMIN-MOBILE-FIX-JS-END -->
+    <script src="{{ asset('js/scroll-reveal.js') }}"></script>
+    <script src="{{ asset('js/animasi.js') }}?v={{ filemtime(public_path('js/animasi.js')) }}"></script>
+    @include('partials.flash-toast')
+    <script>
+    window.A3D_OFF = true;
+    </script>
+    <!-- ===== ADMIN MENU HP: TAP DI MANA SAJA UNTUK TUTUP + HAMBURGER SMOOTH (admin-menu-hp-smooth-v1) ===== -->
+    <style>
+    @media (max-width: 767px) {
+
+        html body header.topbar .navbar-header .nav-toggler i,
+        html body header.topbar .navbar-header .nav-toggler i.ti-menu,
+        html body header.topbar .navbar-header .nav-toggler i.ti-close {
+            position: relative;
+            display: inline-block !important;
+            width: 22px;
+            height: 16px;
+            font-size: 0 !important;
+            line-height: 0 !important;
+            vertical-align: middle;
+            color: #fff !important;
+            animation: none !important;
+            background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat !important;
+            transform: scale(1);
+            transition: background-size .3s ease, transform .2s ease !important;
+        }
+
+        html body header.topbar .navbar-header .nav-toggler i::before,
+        html body header.topbar .navbar-header .nav-toggler i::after {
+            content: "" !important;
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            border-radius: 2px;
+            background: currentColor;
+            font-family: inherit;
+            transition: top .3s ease, transform .45s cubic-bezier(.65, 0, .35, 1);
+        }
+
+        html body header.topbar .navbar-header .nav-toggler i::before {
+            top: 0;
+        }
+
+        html body header.topbar .navbar-header .nav-toggler i::after {
+            top: 14px;
+        }
+
+        /* menu terbuka = X */
+        html body #main-wrapper.show-sidebar header.topbar .navbar-header .nav-toggler i {
+            background-size: 0 2px !important;
+        }
+
+        html body #main-wrapper.show-sidebar header.topbar .navbar-header .nav-toggler i::before {
+            top: 7px;
+            transform: rotate(45deg);
+        }
+
+        html body #main-wrapper.show-sidebar header.topbar .navbar-header .nav-toggler i::after {
+            top: 7px;
+            transform: rotate(-45deg);
+        }
+
+        html body header.topbar .navbar-header .nav-toggler:active i {
+            transform: scale(.85);
+        }
     }
 
-    if (document.readyState === 'complete') { setTimeout(hitung, 300); }
-    else { window.addEventListener('load', function () { setTimeout(hitung, 300); }); }
+    @media (prefers-reduced-motion: reduce) {
+
+        html body header.topbar .navbar-header .nav-toggler i,
+        html body header.topbar .navbar-header .nav-toggler i::before,
+        html body header.topbar .navbar-header .nav-toggler i::after {
+            transition: none !important;
+        }
+    }
+    </style>
+    <script>
+    (function() {
+        var wrap = document.getElementById('main-wrapper');
+        var tog = document.querySelector('.nav-toggler');
+        var side = document.querySelector('.left-sidebar');
+        if (!wrap || !tog || !side) return;
+
+        function terbuka() {
+            return window.innerWidth <= 767 && wrap.classList.contains('show-sidebar');
+        }
+
+        function tutup() {
+            if (terbuka()) tog.click();
+        }
+
+        // tap di luar panel menu = tutup (tap itu tidak ikut menekan elemen di bawahnya)
+        document.addEventListener('click', function(e) {
+            if (!terbuka()) return;
+            if (side.contains(e.target) || tog.contains(e.target)) return;
+            e.preventDefault();
+            e.stopPropagation();
+            tutup();
+        }, true);
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') tutup();
+        });
+    })();
+    </script>
+    <!-- ===== END ADMIN MENU HP ===== -->
+    <!-- SAFE-MOBILE-MUTUAL-TOGGLE-START -->
+    <script>
+    (function() {
+        function isMobile() {
+            return window.innerWidth <= 767;
+        }
+
+        function tutupKartuAtasBackend() {
+            document.querySelectorAll('header.topbar .navbar-collapse').forEach(function(el) {
+                el.classList.remove('dd-buka');
+            });
+            document.querySelectorAll('#notifDropdown, .notif-dropdown').forEach(function(el) {
+                el.classList.remove('show');
+            });
+        }
+
+        function tutupSidebarBackend() {
+            var mw = document.getElementById('main-wrapper');
+            if (mw) mw.classList.remove('show-sidebar');
+            document.body.classList.remove('show-sidebar');
+            document.querySelectorAll('.hamburger-btn').forEach(function(btn) {
+                btn.classList.remove('is-active');
+            });
+        }
+
+        function tutupDropdownCustomer() {
+            document.querySelectorAll('#header .header-btns > li.dropdown').forEach(function(li) {
+                li.classList.remove('open');
+            });
+        }
+
+        function tutupNavCustomer() {
+            var nav = document.getElementById('responsive-nav');
+            if (nav) {
+                nav.classList.remove('nav-buka');
+                nav.classList.remove('open');
+            }
+            document.body.classList.remove('nav-buka');
+        }
+
+        document.addEventListener('click', function(e) {
+            if (!isMobile()) return;
+
+            if (e.target.closest('.hamburger-btn')) {
+                tutupKartuAtasBackend();
+                return;
+            }
+
+            if (e.target.closest(
+                    'header.topbar .topbartoggler, .notif-bell-wrapper, [class*="profile-pic"]')) {
+                tutupSidebarBackend();
+                return;
+            }
+
+            if (e.target.closest('.nav-toggle-btn')) {
+                tutupDropdownCustomer();
+                return;
+            }
+
+            if (e.target.closest(
+                    '#header .header-btns > li.dropdown .dropdown-toggle, #header .header-btns > li.dropdown > a'
+                )) {
+                tutupNavCustomer();
+            }
+        }, true);
+    })();
+    </script>
+    <!-- SAFE-MOBILE-MUTUAL-TOGGLE-END -->
+    <style id="FINAL-HEADER-FIX">
+    @media (min-width: 768px) {
+
+        html,
+        body {
+            overflow-x: clip !important;
+            overflow-y: auto !important;
+            height: auto !important;
+        }
+
+        #main-wrapper {
+            transform: none !important;
+            filter: none !important;
+            perspective: none !important;
+            contain: none !important;
+            overflow: visible !important;
+        }
+
+        #main-wrapper>header.topbar,
+        header.topbar {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            width: 100% !important;
+            z-index: 1050 !important;
+        }
+
+        body .page-wrapper {
+            padding-top: var(--topbar-h, 96px) !important;
+            margin-top: 0 !important;
+        }
+    }
+
+    @media (max-width: 767px) {
+        header.topbar {
+            position: fixed !important;
+            top: 0 !important;
+            z-index: 1050 !important;
+        }
+
+        body .page-wrapper {
+            padding-top: 0 !important;
+        }
+    }
+    </style>
+    <style id="SIDEBAR-FIXED-DESKTOP">
+    @media (min-width: 768px) {
+
+        html body .left-sidebar {
+            position: fixed !important;
+            top: var(--topbar-h, 96px) !important;
+            bottom: 0 !important;
+            left: 0 !important;
+            height: auto !important;
+            padding-top: 0 !important;
+            margin-top: 0 !important;
+            overflow: hidden !important;
+            z-index: 1020 !important;
+        }
+
+        html body .left-sidebar .scroll-sidebar {
+            height: 100% !important;
+            max-height: 100% !important;
+            padding-top: 0 !important;
+            margin-top: 0 !important;
+            overflow-x: hidden !important;
+            overflow-y: auto !important;
+        }
+
+        html body .left-sidebar .sidebar-nav {
+            padding-top: 0 !important;
+            margin-top: 0 !important;
+        }
+
+        html body .left-sidebar #sidebarnav {
+            padding-top: 0 !important;
+            margin-top: 0 !important;
+        }
+
+        html body .left-sidebar #sidebarnav>li:first-child {
+            margin-top: 0 !important;
+            padding-top: 0 !important;
+        }
+    }
+    </style>
+
+
+
+    <!-- FINAL FIX WARNA HAMBURGER DAN X -->
+    <style>
+    @media (max-width: 767px) {
+
+        /* HAMBURGER NORMAL - TIDAK ORANYE */
+        html body #main-wrapper:not(.show-sidebar) header.topbar .navbar-header .nav-toggler,
+        html body #main-wrapper:not(.show-sidebar) header.topbar .navbar-header .nav-toggler:hover,
+        html body #main-wrapper:not(.show-sidebar) header.topbar .navbar-header .nav-toggler:focus,
+        html body #main-wrapper:not(.show-sidebar) header.topbar .navbar-header .nav-toggler:active {
+            background-color: transparent !important;
+            box-shadow: none !important;
+            outline: none !important;
+            transform: none !important;
+        }
+
+        /* HAMBURGER IKON TETAP NORMAL */
+        html body #main-wrapper:not(.show-sidebar) header.topbar .navbar-header .nav-toggler i {
+            color: inherit !important;
+        }
+
+        /* SAAT MENJADI X - KOTAK ORANYE */
+        html body #main-wrapper.show-sidebar header.topbar .navbar-header .nav-toggler,
+        html body #main-wrapper.show-sidebar header.topbar .navbar-header .nav-toggler:hover,
+        html body #main-wrapper.show-sidebar header.topbar .navbar-header .nav-toggler:focus,
+        html body #main-wrapper.show-sidebar header.topbar .navbar-header .nav-toggler:active {
+            background: #ff6b3d !important;
+            background-color: #ff6b3d !important;
+            border: 1px solid #ff6b3d !important;
+            border-radius: 8px !important;
+            box-shadow: 0 4px 12px rgba(255, 107, 61, .3) !important;
+            color: #fff !important;
+        }
+
+        /* IKON X PUTIH */
+        html body #main-wrapper.show-sidebar header.topbar .navbar-header .nav-toggler i {
+            color: #fff !important;
+        }
+    }
+    </style>
+    <!-- END FINAL FIX WARNA -->
+
+    <!-- HAMBURGER NORMAL FIX -->
+    <style>
+    @media (max-width: 767px) {
+
+        html body header.topbar .navbar-header .nav-toggler,
+        html body header.topbar .navbar-header .nav-toggler:hover,
+        html body header.topbar .navbar-header .nav-toggler:focus,
+        html body header.topbar .navbar-header .nav-toggler:active {
+            background: transparent !important;
+            background-color: transparent !important;
+            border-color: transparent !important;
+            box-shadow: none !important;
+            outline: none !important;
+        }
+
+        html body header.topbar .navbar-header .nav-toggler i {
+            color: #333 !important;
+        }
+
+        html body header.topbar .navbar-header .nav-toggler i::before,
+        html body header.topbar .navbar-header .nav-toggler i::after {
+            background-color: #333 !important;
+        }
+    }
+    </style>
+    <!-- END HAMBURGER NORMAL FIX -->
+
+
+
+
+    <!-- HAMBURGER ALWAYS NORMAL COLOR -->
+    <style>
+    @media (max-width: 767px) {
+
+        html body header.topbar .navbar-header a.topbartoggler,
+        html body header.topbar .navbar-header a.topbartoggler:hover,
+        html body header.topbar .navbar-header a.topbartoggler:focus,
+        html body header.topbar .navbar-header a.topbartoggler:active {
+            background: transparent !important;
+            background-color: transparent !important;
+            color: #333333 !important;
+            border: none !important;
+            box-shadow: none !important;
+            outline: none !important;
+            transform: none !important;
+            filter: none !important;
+        }
+
+        html body header.topbar .navbar-header a.topbartoggler i,
+        html body header.topbar .navbar-header a.topbartoggler:hover i,
+        html body header.topbar .navbar-header a.topbartoggler:focus i,
+        html body header.topbar .navbar-header a.topbartoggler:active i {
+            color: #333333 !important;
+            background-color: transparent !important;
+            filter: none !important;
+        }
+
+        html body header.topbar .navbar-header a.topbartoggler i::before,
+        html body header.topbar .navbar-header a.topbartoggler i::after {
+            background-color: #333333 !important;
+        }
+    }
+    </style>
+    <!-- END HAMBURGER ALWAYS NORMAL COLOR -->
+<style id="GANTIAN-PROFIL-LONCENG">
+/* Pengaman: saat satu kotak terbuka, yang lain tidak boleh tampil */
+header.topbar:has(#notifDropdown.show) .dropdown-menu.user-dd { display: none !important; }
+header.topbar:has(.dropdown-menu.user-dd.show) #notifDropdown { display: none !important; }
+</style>
+<script id="GANTIAN-PROFIL-LONCENG-JS">
+(function () {
+  var bell = document.getElementById('notifBellWrapper');
+  var notif = document.getElementById('notifDropdown');
+  if (!bell || !notif) { return; }
+
+  function tutupProfil() {
+    document.querySelectorAll('header.topbar .dropdown-menu.show, header.topbar .dropdown.show, header.topbar .nav-item.show').forEach(function (el) {
+      if (el === notif || el.contains(bell) || bell.contains(el)) { return; }
+      el.classList.remove('show');
+    });
+    document.querySelectorAll('header.topbar [data-toggle="dropdown"][aria-expanded="true"]').forEach(function (a) {
+      if (!bell.contains(a)) { a.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+
+  // Lonceng dihover atau diklik -> kotak profil tertutup
+  bell.addEventListener('mouseenter', tutupProfil);
+  bell.addEventListener('click', tutupProfil, true);
+
+  // Profil diklik -> kotak notifikasi tertutup
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('header.topbar [data-toggle="dropdown"]') : null;
+    if (t && !bell.contains(t)) { notif.classList.remove('show'); }
+  }, true);
 })();
 </script>
-<!-- ADMIN-GLOW-JS-END -->
-<!-- ADMIN-MOBILE-FIX-JS-START -->
-<script>
-if (/\/backend\/beranda\/?$/.test(location.pathname)) { document.body.classList.add('is-beranda'); }
+<style id="KUNCI-TITIK-TIGA">
+@media (max-width: 767px) {
+  header.topbar .topbartoggler.terkunci { pointer-events: none !important; opacity: .35; }
+}
+</style>
+<script id="KUNCI-TITIK-TIGA-JS">
+(function () {
+  var mq = window.matchMedia('(max-width: 767px)');
+  var toggler = document.querySelector('header.topbar .topbartoggler');
+  var panel = document.getElementById('navbarSupportedContent') || document.querySelector('header.topbar .navbar-collapse');
+  var wrapper = document.getElementById('main-wrapper');
+  var side = document.querySelector('.left-sidebar');
+  if (!toggler) { return; }
+
+  function sidebarTerbuka() {
+    if (wrapper && wrapper.classList.contains('show-sidebar')) { return true; }
+    if (!side) { return false; }
+    var r = side.getBoundingClientRect();
+    return r.right > 10 && r.width > 0 && getComputedStyle(side).visibility !== 'hidden';
+  }
+
+  function sinkron() {
+    var kunci = mq.matches && sidebarTerbuka();
+    toggler.classList.toggle('terkunci', kunci);
+    toggler.setAttribute('aria-disabled', kunci ? 'true' : 'false');
+    if (kunci && panel) {
+      panel.classList.remove('show');
+      toggler.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  toggler.addEventListener('click', function (e) {
+    if (toggler.classList.contains('terkunci')) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+
+  [wrapper, side].forEach(function (el) {
+    if (el) { new MutationObserver(sinkron).observe(el, { attributes: true, attributeFilter: ['class', 'style'] }); }
+  });
+  if (side) { side.addEventListener('transitionend', sinkron); }
+  document.addEventListener('click', function () { setTimeout(sinkron, 350); }, true);
+  if (mq.addEventListener) { mq.addEventListener('change', sinkron); } else { mq.addListener(sinkron); }
+  sinkron();
+})();
 </script>
-<!-- ADMIN-MOBILE-FIX-JS-END -->
 </body>
 
 </html>

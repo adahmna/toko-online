@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Pesanan;
 use App\Models\ProductReview;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class RiwayatController extends Controller
 {
@@ -82,4 +83,36 @@ class RiwayatController extends Controller
 
         return response()->json(['ok' => true]);
     }
-}
+
+    public function batalkan($id)
+    {
+        $berhasil = DB::transaction(function () use ($id) {
+            $pesanan = Pesanan::with('details')
+                ->where('id', $id)
+                ->where('user_id', Auth::id())
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            // hanya pesanan yang belum dibayar yang boleh dibatalkan customer
+            if (strtolower(trim((string) $pesanan->status)) !== 'menunggu pembayaran') {
+                return false;
+            }
+
+            // kembalikan stok tiap item
+            foreach ($pesanan->details as $d) {
+                if ($d->produk_id) {
+                    \App\Models\Produk::where('id', $d->produk_id)->increment('stok', (int) $d->jumlah);
+                }
+            }
+            $pesanan->status = 'dibatalkan';
+            $pesanan->save();
+
+            return true;
+        });
+
+        if (!$berhasil) {
+            return back()->with('error', 'Pesanan ini sudah tidak bisa dibatalkan.');
+        }
+
+        return back()->with('success', 'Pesanan berhasil dibatalkan.');
+    }}

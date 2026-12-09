@@ -242,6 +242,7 @@
         }
     }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/anim3d.css') }}">
 </head>
 
 <body>
@@ -314,6 +315,8 @@
     }
     </script>
 
+    <script src="{{ asset('js/scroll-reveal.js') }}"></script>
+    <script src="{{ asset('js/anim3d.js') }}" defer></script>
 </body>
 
 </html>

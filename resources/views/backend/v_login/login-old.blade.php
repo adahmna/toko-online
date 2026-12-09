@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tokoonline</title>
+    <link rel="stylesheet" href="{{ asset('css/anim3d.css') }}">
 </head>
 <body>
 
@@ -45,5 +46,7 @@
 
     </form>
 
+    <script src="{{ asset('js/scroll-reveal.js') }}"></script>
+    <script src="{{ asset('js/anim3d.js') }}" defer></script>
 </body>
 </html>

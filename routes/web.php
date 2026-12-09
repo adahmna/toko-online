@@ -227,6 +227,7 @@ Route::middleware(['auth', 'isCustomer'])
         Route::get('pesanan/{id}/tracking', [PesananController::class, 'tracking'])
             ->name('pesanan.tracking');
         Route::post('pesanan/{id}/ulasan', [RiwayatController::class, 'simpanUlasan'])->name('pesanan.ulasan');
+        Route::post('pesanan/{id}/batalkan', [\App\Http\Controllers\Customer\RiwayatController::class, 'batalkan'])->name('customer.riwayat.batalkan');
     });
 
 // 6. ROUTE CUSTOMER (akun & keranjang order) — middleware disamakan dgn group 5

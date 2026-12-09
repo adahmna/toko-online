@@ -122,3 +122,286 @@
   .sidebar { width: 100%; }         /* tanpa !important supaya state tertutup tetap jalan */
 }
 /* === sticky-mobile:end === */
+
+/* === FIX LOGO HEADER MOBILE === */
+@media (max-width: 767.98px) {
+
+    html body header.topbar .navbar-header {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        width: 100% !important;
+        min-height: 56px !important;
+        height: 56px !important;
+        padding: 0 10px !important;
+    }
+
+    html body header.topbar .nav-toggler {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-shrink: 0 !important;
+        margin: 0 !important;
+    }
+
+    html body header.topbar .navbar-brand {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        width: auto !important;
+        height: 56px !important;
+        margin: 0 0 0 10px !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+    }
+
+    html body header.topbar .navbar-brand .logo-icon {
+        display: flex !important;
+        align-items: center !important;
+        flex-shrink: 0 !important;
+        padding: 0 !important;
+        margin: 0 8px 0 0 !important;
+    }
+
+    html body header.topbar .navbar-brand .logo-icon img {
+        width: 34px !important;
+        height: 34px !important;
+        max-height: 34px !important;
+        object-fit: contain !important;
+    }
+
+    html body header.topbar .navbar-brand .logo-text {
+        display: flex !important;
+        align-items: center !important;
+        min-width: 0 !important;
+        overflow: hidden !important;
+    }
+
+    html body header.topbar .navbar-brand .logo-text img {
+        width: auto !important;
+        height: auto !important;
+        max-width: 145px !important;
+        max-height: 32px !important;
+        object-fit: contain !important;
+    }
+
+    html body header.topbar .topbartoggler {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-shrink: 0 !important;
+        margin-left: auto !important;
+    }
+}
+
+/* === END FIX LOGO HEADER MOBILE === */
+
+/* === FIX BRAND NAME HEADER HP === */
+@media (max-width: 767.98px) {
+
+    html body header.topbar .navbar-brand .logo-text img {
+        display: none !important;
+    }
+
+    html body header.topbar .navbar-brand .logo-text::after {
+        content: "BSI Cyber Store" !important;
+        display: inline-block !important;
+        color: #ffffff !important;
+        font-family: Arial, sans-serif !important;
+        font-size: 17px !important;
+        font-weight: 600 !important;
+        letter-spacing: .1px !important;
+        white-space: nowrap !important;
+    }
+
+}
+/* === END FIX BRAND NAME === */
+
+
+/* === FINAL FIX IKON NAVIGASI HEADER HP === */
+@media (max-width: 767.98px) {
+
+    /* Tombol hamburger kiri */
+    html body header.topbar .navbar-header a.nav-toggler {
+        width: 44px !important;
+        min-width: 44px !important;
+        height: 44px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 8px !important;
+        padding: 0 !important;
+        opacity: 1 !important;
+    }
+
+    /* Hilangkan ikon lama yang saling bertabrakan */
+    html body header.topbar .navbar-header a.nav-toggler i {
+        display: none !important;
+    }
+
+    /* Gambar ulang hamburger dengan tiga garis putih */
+    html body header.topbar .navbar-header a.nav-toggler::before {
+        content: "" !important;
+        display: block !important;
+        width: 24px !important;
+        height: 18px !important;
+        background:
+            linear-gradient(#ffffff, #ffffff) 0 0 / 24px 2px no-repeat,
+            linear-gradient(#ffffff, #ffffff) 0 8px / 24px 2px no-repeat,
+            linear-gradient(#ffffff, #ffffff) 0 16px / 24px 2px no-repeat !important;
+        opacity: 1 !important;
+    }
+
+    /* Tombol tiga titik kanan */
+    html body header.topbar .navbar-header a.topbartoggler {
+        width: 44px !important;
+        min-width: 44px !important;
+        height: 44px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 8px !important;
+        padding: 0 !important;
+        margin-left: auto !important;
+        opacity: 1 !important;
+    }
+
+    /* Hilangkan ikon Themify lama */
+    html body header.topbar .navbar-header a.topbartoggler i {
+        display: none !important;
+    }
+
+    /* Gambar ulang tiga titik vertikal */
+    html body header.topbar .navbar-header a.topbartoggler::before {
+        content: "" !important;
+        display: block !important;
+        width: 8px !important;
+        height: 24px !important;
+        background:
+            radial-gradient(circle, #ffffff 2px, transparent 2.5px)
+            center top / 8px 8px repeat-y !important;
+        opacity: 1 !important;
+    }
+
+    /* Pastikan tombol tidak tertutup elemen lain */
+    html body header.topbar .navbar-header a.nav-toggler,
+    html body header.topbar .navbar-header a.topbartoggler {
+        position: relative !important;
+        z-index: 1060 !important;
+        cursor: pointer !important;
+        visibility: visible !important;
+    }
+
+    html body header.topbar .navbar-header a.nav-toggler:focus,
+    html body header.topbar .navbar-header a.topbartoggler:focus {
+        outline: none !important;
+        box-shadow: none !important;
+    }
+}
+/* === END FINAL FIX IKON NAVIGASI === */
+
+
+/* === REVISI FINAL HAMBURGER DAN MENU TITIK === */
+@media (max-width: 767.98px) {
+
+    /* Tombol hamburger */
+    html body header.topbar .navbar-header a.nav-toggler {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 9px !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    /* Hilangkan ikon lama agar tidak bertumpuk */
+    html body header.topbar .navbar-header a.nav-toggler i {
+        display: none !important;
+    }
+
+    html body header.topbar .navbar-header a.nav-toggler::after {
+        display: none !important;
+        content: none !important;
+    }
+
+    /* Sidebar tertutup: tiga garis putih */
+    html body #main-wrapper:not(.show-sidebar)
+    header.topbar .navbar-header a.nav-toggler::before {
+        content: "" !important;
+        display: block !important;
+        width: 24px !important;
+        height: 18px !important;
+        background:
+            linear-gradient(#fff, #fff) 0 0 / 24px 2px no-repeat,
+            linear-gradient(#fff, #fff) 0 8px / 24px 2px no-repeat,
+            linear-gradient(#fff, #fff) 0 16px / 24px 2px no-repeat !important;
+    }
+
+    /* Sidebar terbuka: ikon X putih */
+    html body #main-wrapper.show-sidebar
+    header.topbar .navbar-header a.nav-toggler {
+        background: #ff6b3d !important;
+        border-radius: 9px !important;
+    }
+
+    html body #main-wrapper.show-sidebar
+    header.topbar .navbar-header a.nav-toggler::before {
+        content: "" !important;
+        width: 23px !important;
+        height: 23px !important;
+        background:
+            linear-gradient(45deg, transparent 46%, #fff 47%, #fff 53%, transparent 54%),
+            linear-gradient(-45deg, transparent 46%, #fff 47%, #fff 53%, transparent 54%) !important;
+    }
+
+    /* Tombol tiga titik kanan */
+    html body header.topbar .navbar-header a.topbartoggler {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin-left: auto !important;
+        padding: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    html body header.topbar .navbar-header a.topbartoggler i {
+        display: none !important;
+    }
+
+    html body header.topbar .navbar-header a.topbartoggler::after {
+        display: none !important;
+        content: none !important;
+    }
+
+    html body header.topbar .navbar-header a.topbartoggler::before {
+        content: "" !important;
+        display: block !important;
+        width: 8px !important;
+        height: 24px !important;
+        background:
+            radial-gradient(circle, #fff 2px, transparent 2.5px)
+            center top / 8px 8px repeat-y !important;
+    }
+
+}
+/* === END REVISI FINAL === */
+

@@ -1,4 +1,4 @@
-@extends('backend.v_layouts.app')
+﻿@extends('backend.v_layouts.app')
 
 @section('content')
 
@@ -21,15 +21,37 @@
                                     <label class="d-block text-left">Foto Profil <span
                                             class="text-muted">(Opsional)</span></label>
 
-                                    {{-- Pratinjau Foto --}}
-                                    <div class="mb-3">
-                                        @if ($edit->foto && file_exists(public_path('storage/img-user/' . $edit->foto)))
-                                        <img src="{{ asset('storage/img-user/' . $edit->foto) }}"
-                                            class="rounded foto-preview" width="100%"
-                                            style="max-width: 180px; height: 180px; object-fit: cover;">
+                                    @php
+                                        $fotoUrl = null;
+                                        if ($edit->foto) {
+                                            $namaFileFoto = basename($edit->foto);
+                                            foreach (['img-customer', 'img-user'] as $folder) {
+                                                if (file_exists(public_path('storage/' . $folder . '/' . $namaFileFoto))) {
+                                                    $fotoUrl = asset('storage/' . $folder . '/' . $namaFileFoto) . '?v=' . time();
+                                                    break;
+                                                }
+                                            }
+                                        }
+                                    @endphp
+
+                                    {{-- Pratinjau Foto / Ikon Orang --}}
+                                    <div class="mb-3 d-flex justify-content-center align-items-center">
+                                        @if ($fotoUrl)
+                                            <img src="{{ $fotoUrl }}" alt="{{ $edit->nama }}"
+                                                class="rounded foto-preview" width="100%"
+                                                style="max-width: 180px; height: 180px; object-fit: cover;">
+                                            <div class="rounded bg-light border foto-placeholder d-none justify-content-center align-items-center text-secondary"
+                                                style="width: 180px; height: 180px; font-size: 72px;">
+                                                <i class="fa fa-user"></i>
+                                            </div>
                                         @else
-                                        <img src="{{ asset('image/logo.png') }}" class="rounded foto-preview"
-                                            width="100%" style="max-width: 180px; height: 180px; object-fit: cover;">
+                                            <img src="" alt="{{ $edit->nama }}"
+                                                class="rounded foto-preview d-none" width="100%"
+                                                style="max-width: 180px; height: 180px; object-fit: cover;">
+                                            <div class="rounded bg-light border foto-placeholder d-flex justify-content-center align-items-center text-secondary"
+                                                style="width: 180px; height: 180px; font-size: 72px;">
+                                                <i class="fa fa-user"></i>
+                                            </div>
                                         @endif
                                     </div>
 
@@ -49,19 +71,24 @@
                                 {{-- Hak Akses (nilai diambil dari konstanta model User supaya tidak tertukar) --}}
                                 <div class="form-group">
                                     <label>Hak Akses <span class="text-danger">*</span></label>
-                                    <select name="role" class="form-control @error('role') is-invalid @enderror"
-                                        required>
-                                        <option value="">- Pilih Hak Akses -</option>
-                                        <option value="{{ \App\Models\User::ROLE_SUPERADMIN }}"
-                                            {{ (string) old('role', $edit->role) === \App\Models\User::ROLE_SUPERADMIN ? 'selected' : '' }}>
-                                            Super Admin</option>
-                                        <option value="{{ \App\Models\User::ROLE_ADMIN }}"
-                                            {{ (string) old('role', $edit->role) === \App\Models\User::ROLE_ADMIN ? 'selected' : '' }}>
-                                            Admin</option>
-                                        <option value="{{ \App\Models\User::ROLE_CUSTOMER }}"
-                                            {{ (string) old('role', $edit->role) === \App\Models\User::ROLE_CUSTOMER ? 'selected' : '' }}>
-                                            Customer</option>
-                                    </select>
+                                    @if ((int) auth()->id() === (int) $edit->id && (string) $edit->role === \App\Models\User::ROLE_SUPERADMIN)
+                                        <div class="form-control bg-light" style="cursor: not-allowed;">Super Admin</div>
+                                        <input type="hidden" name="role" value="{{ \App\Models\User::ROLE_SUPERADMIN }}">
+                                    @else
+                                        <select name="role" class="form-control @error('role') is-invalid @enderror"
+                                            required>
+                                            <option value="">- Pilih Hak Akses -</option>
+                                            <option value="{{ \App\Models\User::ROLE_SUPERADMIN }}"
+                                                {{ (string) old('role', $edit->role) === \App\Models\User::ROLE_SUPERADMIN ? 'selected' : '' }}>
+                                                Super Admin</option>
+                                            <option value="{{ \App\Models\User::ROLE_ADMIN }}"
+                                                {{ (string) old('role', $edit->role) === \App\Models\User::ROLE_ADMIN ? 'selected' : '' }}>
+                                                Admin</option>
+                                            <option value="{{ \App\Models\User::ROLE_CUSTOMER }}"
+                                                {{ (string) old('role', $edit->role) === \App\Models\User::ROLE_CUSTOMER ? 'selected' : '' }}>
+                                                Customer</option>
+                                        </select>
+                                    @endif
                                     @error('role')
                                     <span class="invalid-feedback alert-danger" role="alert">{{ $message }}</span>
                                     @enderror
@@ -123,6 +150,7 @@
 function previewFoto() {
     const foto = document.querySelector('input[name="foto"]');
     const imgPreview = document.querySelector('.foto-preview');
+    const placeholder = document.querySelector('.foto-placeholder');
 
     if (foto.files && foto.files[0]) {
         const fileFoto = new FileReader();
@@ -130,6 +158,11 @@ function previewFoto() {
 
         fileFoto.onload = function(e) {
             imgPreview.src = e.target.result;
+            imgPreview.classList.remove('d-none');
+            if (placeholder) {
+                placeholder.classList.remove('d-flex');
+                placeholder.classList.add('d-none');
+            }
         }
     }
 }

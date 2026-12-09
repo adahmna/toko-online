@@ -35,15 +35,29 @@
     }
   });
 
-  // HOME SLICK
-  $('#home-slick').slick({
-    autoplay: true,
-    infinite: true,
-    speed: 300,
-    arrows: true,
-  });
+  // HOME SLICK - FIX AUTOPLAY
+var $homeSlick = $('#home-slick');
 
-  // PRODUCTS SLICK
+if ($homeSlick.length && $.fn.slick) {
+    if (!$homeSlick.hasClass('slick-initialized')) {
+        $homeSlick.slick({
+            autoplay: true,
+            autoplaySpeed: 4000,
+            infinite: true,
+            speed: 800,
+            arrows: true,
+            dots: false,
+            pauseOnHover: false,
+            pauseOnFocus: false,
+            pauseOnDotsHover: false,
+            waitForAnimate: false,
+            cssEase: 'ease-in-out'
+        });
+    } else {
+        $homeSlick.slick('slickPlay');
+    }
+}
+// PRODUCTS SLICK
   $('#product-slick-1').slick({
     slidesToShow: 3,
     slidesToScroll: 2,

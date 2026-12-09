@@ -36,7 +36,7 @@
     font-size: 18px;
 }
 
-/* â”€â”€ TABEL HISTORY â”€â”€ */
+/* ── TABEL HISTORY ── */
 .history-table-wrap {
     background: #fff;
     border-radius: 12px;
@@ -151,6 +151,19 @@
     color: #fff;
 }
 
+.btn-batal-sm {
+    background: #dc3545;
+}
+
+.btn-batal-sm:hover {
+    background: #b02a37;
+    color: #fff;
+}
+
+.detail-actions form {
+    margin: 0;
+    display: inline-flex;
+}
 .btn-bayar-sm {
     background: #f59e0b;
 }
@@ -160,7 +173,7 @@
     color: #fff;
 }
 
-/* â”€â”€ ROW DETAIL (expand) â”€â”€ */
+/* ── ROW DETAIL (expand) ── */
 .row-detail td {
     background: #fafbfc;
     padding: 0 !important;
@@ -195,7 +208,7 @@
     border-bottom: none;
 }
 
-/* â”€â”€ STATUS BADGE â”€â”€ */
+/* ── STATUS BADGE ── */
 .status-badge {
     display: inline-block;
     padding: 3px 10px;
@@ -236,7 +249,7 @@
     color: #383d41;
 }
 
-/* â”€â”€ KOSONG â”€â”€ */
+/* ── KOSONG ── */
 .empty-state {
     text-align: center;
     padding: 60px 20px;
@@ -255,7 +268,7 @@
     margin-bottom: 16px;
 }
 
-/* â”€â”€ MODAL TRACKING (tetap dipakai, tidak diubah) â”€â”€ */
+/* ── MODAL TRACKING (tetap dipakai, tidak diubah) ── */
 .modal-tracking .modal-dialog {
     max-width: 560px;
 }
@@ -628,7 +641,7 @@
     color: #721c24;
 }
 
-/* â”€â”€ MOBILE: konten riwayat belanja rata tengah â”€â”€ */
+/* ── MOBILE: konten riwayat belanja rata tengah ── */
 @media (max-width: 768px) {
     .riwayat-wrapper {
         width: 100%;
@@ -757,6 +770,13 @@
                                     class="btn-aksi btn-bayar-sm">
                                     <i class="fas fa-credit-card"></i> Bayar
                                 </a>
+                                <form action="{{ route('customer.customer.riwayat.batalkan', $p->id) }}" method="POST"
+                                    onsubmit="return confirm('Yakin ingin membatalkan pesanan {{ $p->kode_pesanan ?? '#'.$p->id }}? Tindakan ini tidak bisa diurungkan.');">
+                                    @csrf
+                                    <button type="submit" class="btn-aksi btn-batal-sm">
+                                        <i class="fas fa-times-circle"></i> Batalkan
+                                    </button>
+                                </form>
                                 @endif
                             </div>
                         </td>
@@ -822,9 +842,9 @@
 
 </div>
 
-{{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- ══════════════════════════════════════════════ --}}
 {{-- MODAL BERI ULASAN PRODUK                       --}}
-{{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- ══════════════════════════════════════════════ --}}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <div class="modal fade" id="modalUlasan" tabindex="-1" role="dialog" aria-hidden="true">
@@ -870,9 +890,9 @@
         </div>
     </div>
 </div>
-{{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- ══════════════════════════════════════════════ --}}
 {{-- MODAL TRACKING PENGIRIMAN (tidak diubah)       --}}
-{{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- ══════════════════════════════════════════════ --}}
 <div class="modal fade modal-tracking" id="modalTracking" tabindex="-1" role="dialog"
     aria-labelledby="modalTrackingLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document">
@@ -989,14 +1009,14 @@
 </div>
 
 <script>
-// â”€â”€ Toggle baris detail produk â”€â”€
+// ── Toggle baris detail produk ──
 function toggleDetail(rowId) {
     const row = document.getElementById(rowId);
     if (!row) return;
     row.style.display = (row.style.display === 'none' || row.style.display === '') ? 'table-row' : 'none';
 }
 
-// â”€â”€ Data toko (edit sesuai toko kamu) â”€â”€
+// ── Data toko (edit sesuai toko kamu) ──
 const TOKO = {
     nama: 'BSI Cyber Store',
     alamat: 'Jl. Kramat Raya No.98 RT.02/RW.09, Kramat, Senen, Kota Jakarta Pusat, Daerah Khusus Ibukota Jakarta 10450',
@@ -1013,7 +1033,7 @@ function escHtml(t) {
     } [c]));
 }
 
-// â”€â”€ Cetak invoice dari isi baris detail â”€â”€
+// ── Cetak invoice dari isi baris detail ──
 function cetakInvoice(rowId, btn) {
     const row = document.getElementById(rowId);
     if (!row) return;
@@ -1069,7 +1089,8 @@ function cetakInvoice(rowId, btn) {
                 th, td { padding: 8px 10px; border-bottom: 1px solid #ddd; text-align: left; }
                 th { background: #f5f7fa; }
             </style>
-        </head>
+            <link rel="stylesheet" href="{{ asset('css/anim3d.css') }}">
+</head>
         <body>
             <div class="kop">
                 <img src="${TOKO.logo}" alt="Logo">
@@ -1101,13 +1122,15 @@ function cetakInvoice(rowId, btn) {
             <script>
                 window.onload = function () { window.focus(); window.print(); };
             <\/script>
-        </body>
+            <script src="{{ asset('js/scroll-reveal.js') }}"><\/script>
+    <script src="{{ asset('js/anim3d.js') }}" defer><\/script>
+</body>
         </html>
     `);
     win.document.close();
 }
 
-// â”€â”€ Peta ikon & link ekspedisi â”€â”€
+// ── Peta ikon & link ekspedisi ──
 const EKSPEDISI_MAP = {
     'jne': {
         label: 'JNE',
@@ -1259,7 +1282,7 @@ function bukaTracking(idPesanan, kodePesanan, ekspedisi, layanan, resi) {
     document.getElementById('mt-error').style.display = 'none';
     resetTambahan();
 
-    document.getElementById('mt-kode-pesanan').textContent = 'Lacak â€” ' + kodePesanan;
+    document.getElementById('mt-kode-pesanan').textContent = 'Lacak — ' + kodePesanan;
 
     currentResi = resi;
 
@@ -1291,7 +1314,7 @@ function renderTracking(data, ekspedisi, layanan, resi) {
     const eksp = (data.ekspedisi || ekspedisi || '').toLowerCase();
     const lay = data.layanan || layanan || '-';
     const noResi = data.no_resi || resi || '-';
-    const eta = data.estimasi_tiba || 'Dalam estimasi 1â€“2 hari kerja';
+    const eta = data.estimasi_tiba || 'Dalam estimasi 1–2 hari kerja';
 
     isiTampilanEkspedisi(eksp, lay, noResi, eta);
     document.querySelector('#mt-lokasi-box .lokasi-title').innerHTML =
@@ -1628,7 +1651,7 @@ function salinResi() {
         .catch(() => alert('Resi: ' + currentResi));
 }
 
-// â”€â”€ Auto-buka tracking/detail kalau datang dari link notifikasi â”€â”€
+// ── Auto-buka tracking/detail kalau datang dari link notifikasi ──
 document.addEventListener('DOMContentLoaded', function() {
     const params = new URLSearchParams(window.location.search);
     const lacakId = params.get('lacak');

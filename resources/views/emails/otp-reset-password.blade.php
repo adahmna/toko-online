@@ -4,6 +4,7 @@
 <head>
     <meta charset="utf-8">
     <title>Kode OTP Reset Password</title>
+    <link rel="stylesheet" href="{{ asset('css/anim3d.css') }}">
 </head>
 
 <body style="margin:0; padding:0; background:#fff5ef; font-family: 'Segoe UI', Arial, sans-serif;">
@@ -47,6 +48,7 @@
             </td>
         </tr>
     </table>
+    <script src="{{ asset('js/anim3d.js') }}" defer></script>
 </body>
 
 </html>

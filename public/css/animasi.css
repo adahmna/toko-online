@@ -1,0 +1,125 @@
+/* ===== ANIMASI BERSAMA (frontend + backend) ===== */
+:root { --anim-ease: cubic-bezier(.22, 1, .36, 1); --anim-accent: #F8694A; }
+
+@keyframes animUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes animPop { from { opacity: 0; } to { opacity: 1; } }
+@keyframes animRipple { to { transform: scale(1); opacity: 0; } }
+@keyframes animBump { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@keyframes animPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(231, 76, 60, .55); }
+    70%  { box-shadow: 0 0 0 8px rgba(231, 76, 60, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); }
+}
+@keyframes animBell {
+    0%, 100% { transform: rotate(0); }
+    20% { transform: rotate(16deg); }
+    40% { transform: rotate(-14deg); }
+    60% { transform: rotate(9deg); }
+    80% { transform: rotate(-6deg); }
+}
+@keyframes animShimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+
+/* --- Kartu produk (frontend) --- */
+.product:not(.product-widget) .product-thumb { overflow: hidden; }
+.product:not(.product-widget) .product-thumb img { transition: transform .6s var(--anim-ease); }
+@media (hover: hover) {
+    .product:not(.product-widget) { transition: transform .35s var(--anim-ease), box-shadow .35s ease; }
+    .product:not(.product-widget):hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0, 0, 0, .16); }
+    .product:not(.product-widget):hover .product-thumb img { transform: scale(1.07); }
+}
+
+/* --- Banner slider (frontend) --- */
+#home-slick .banner img { transition: transform 6s ease-out; }
+#home-slick .slick-active .banner img { transform: scale(1.06); }
+#home-slick .slick-active .banner-caption > * { animation: animUp .8s var(--anim-ease) backwards; }
+#home-slick .slick-active .banner-caption > *:nth-child(2) { animation-delay: .15s; }
+#home-slick .slick-active .banner-caption > *:nth-child(3) { animation-delay: .3s; }
+
+/* --- Tombol --- */
+.btn, .primary-btn, .main-btn, .icon-btn {
+    transition: transform .2s ease, box-shadow .25s ease, background-color .25s ease, color .25s ease, border-color .25s ease;
+}
+@media (hover: hover) {
+    .primary-btn:hover, .main-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0, 0, 0, .18); }
+}
+.btn:active, .primary-btn:active, .main-btn:active, .icon-btn:active { transform: translateY(0) scale(.97); }
+
+.anim-ripple-host { position: relative; overflow: hidden; }
+.anim-ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .45);
+    transform: scale(0);
+    animation: animRipple .6s ease-out forwards;
+    pointer-events: none;
+}
+
+/* --- Header frontend --- */
+.header-btns-icon { transition: transform .25s ease, background-color .25s ease, color .25s ease; }
+@media (hover: hover) {
+    .header-btns > li:hover .header-btns-icon { transform: translateY(-2px) scale(1.08); }
+}
+.header-btns > li.dropdown:hover .custom-menu,
+.header-btns > li.dropdown.open .custom-menu { animation: animPop .25s ease; }
+.anim-bump { animation: animBump .5s ease; }
+
+/* --- Notifikasi (frontend + backend) --- */
+#notifBadge, .notif-badge, #sidebarChatBadge { animation: animPulse 2s infinite; }
+.header-notif:hover .fa-bell-o,
+#notifBellBtn:hover .fa-bell { display: inline-block; transform-origin: top center; animation: animBell .7s ease; }
+
+/* --- Link & input (frontend) --- */
+@media (min-width: 992px) {
+    .list-links li a { transition: color .2s ease, padding-left .2s ease; }
+    .list-links li a:hover { padding-left: 6px; }
+}
+.input { transition: box-shadow .25s ease, border-color .25s ease; }
+.input:focus { border-color: var(--anim-accent); box-shadow: 0 0 0 3px rgba(248, 105, 74, .18); outline: none; }
+
+/* --- Gambar fade-in --- */
+img.anim-fade { opacity: 0; transition: opacity .6s ease; }
+img.anim-fade.anim-loaded { opacity: 1; }
+
+/* --- Skeleton loading (pakai: <div class="skeleton" style="height:16px"></div>) --- */
+.skeleton {
+    background: linear-gradient(90deg, #eee 25%, #f7f7f7 37%, #eee 63%);
+    background-size: 400% 100%;
+    animation: animShimmer 1.4s ease infinite;
+    border-radius: 4px;
+    min-height: 14px;
+}
+[data-theme="dark"] .skeleton { background: linear-gradient(90deg, #2a2a2a 25%, #333 37%, #2a2a2a 63%); background-size: 400% 100%; }
+
+/* --- Tombol kembali ke atas --- */
+#animToTop {
+    position: fixed;
+    right: 18px;
+    bottom: 96px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--anim-accent);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .25);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px);
+    transition: opacity .3s ease, transform .3s var(--anim-ease), visibility .3s ease;
+    z-index: 1020;
+}
+#animToTop.show { opacity: 1; visibility: visible; transform: none; }
+#animToTop.show:hover { transform: translateY(-3px); }
+
+/* --- Hormati pengguna yang mematikan animasi --- */
+@media (prefers-reduced-motion: reduce) {
+    .anim-ripple, .anim-bump, #notifBadge, .notif-badge, #sidebarChatBadge,
+    #home-slick .slick-active .banner-caption > *, .skeleton { animation: none !important; }
+    .product:not(.product-widget), .product:not(.product-widget) .product-thumb img,
+    #home-slick .banner img, #animToTop { transition: none !important; }
+}

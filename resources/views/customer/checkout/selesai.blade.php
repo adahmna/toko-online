@@ -10,6 +10,7 @@
     @if (!in_array($pesanan->status, ['Paid', 'Kadaluarsa', 'Dibatalkan']))
     <meta http-equiv="refresh" content="10">
     @endif
+    <link rel="stylesheet" href="{{ asset('css/anim3d.css') }}">
 </head>
 
 <body class="bg-light">
@@ -175,6 +176,8 @@
     else mulai();
 })();
 </script>
+    <script src="{{ asset('js/scroll-reveal.js') }}"></script>
+    <script src="{{ asset('js/anim3d.js') }}" defer></script>
 </body>
 
 </html>

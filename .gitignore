@@ -29,3 +29,13 @@ hasil-*.txt
 lacak_dump.txt
 livechat.js.txt
 potongan.txt
+
+# backup & diagnosa lokal
+*.backup*
+*.sebelum_fix*
+backup-*/
+storage/backup-*/
+diag-*.txt
+livechat-dump.txt
+patch-controller.ps1
+setup-tiba-otomatis.ps1

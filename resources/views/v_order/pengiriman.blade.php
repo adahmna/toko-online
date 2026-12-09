@@ -359,46 +359,88 @@ document.addEventListener('DOMContentLoaded', function() {
     const originCityId = '3275'; // GANTI dengan ID kota asal toko kamu (cek lewat /cities)
     const totalHarga = Number(document.querySelector('meta[name="total-harga"]').content);
 
-    // Ambil data provinsi (format emsifa: array langsung, field "id" & "name")
-    fetch('/provinces')
-        .then(r => r.json())
-        .then(data => {
-            if (Array.isArray(data)) {
-                const sel = document.getElementById('province');
+    // ===== Muat provinsi & kota (dengan pesan error + coba lagi) =====
+    const provSel = document.getElementById('province');
+    const citySel = document.getElementById('city');
+
+    function buatInfo(selectEl) {
+        const el = document.createElement('small');
+        el.style.cssText = 'display:block;margin-top:6px;color:#c0392b;';
+        selectEl.parentNode.appendChild(el);
+        return el;
+    }
+    const provInfo = buatInfo(provSel);
+    const cityInfo = buatInfo(citySel);
+
+    function tampilGagal(el, teks, ulang) {
+        el.textContent = teks + ' ';
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn btn-xs btn-default';
+        b.textContent = 'Coba lagi';
+        b.addEventListener('click', ulang);
+        el.appendChild(b);
+    }
+
+    function ambilJson(url) {
+        return fetch(url, { headers: { 'Accept': 'application/json' } })
+            .then(r => r.json().catch(() => null))
+            .then(data => {
+                if (!Array.isArray(data)) {
+                    throw new Error(data && data.message ? data.message : 'Respons tidak valid');
+                }
+                return data;
+            });
+    }
+
+    function muatProvinsi() {
+        provInfo.textContent = '';
+        ambilJson('/provinces')
+            .then(data => {
+                provSel.innerHTML = '<option value="">Pilih Provinsi</option>';
                 data.forEach(p => {
                     const opt = document.createElement('option');
                     opt.value = p.id;
                     opt.textContent = p.name;
-                    sel.appendChild(opt);
+                    provSel.appendChild(opt);
                 });
-            } else {
-                console.error('Failed to fetch provinces', data);
-            }
-        })
-        .catch(error => console.error('Error fetching provinces:', error));
-
-    document.getElementById('province').addEventListener('change', function() {
-        const citySel = document.getElementById('city');
-        citySel.innerHTML = '<option value="">Pilih Kota</option>';
-        if (!this.value) return;
-
-        // Ambil data kota (format emsifa: array langsung, field "id" & "name")
-        fetch(`/cities?province_id=${this.value}`)
-            .then(r => r.json())
-            .then(data => {
-                if (Array.isArray(data)) {
-                    data.forEach(c => {
-                        const opt = document.createElement('option');
-                        opt.value = c.id;
-                        opt.textContent = c.name;
-                        citySel.appendChild(opt);
-                    });
-                } else {
-                    console.error('Failed to fetch cities', data);
-                }
             })
-            .catch(error => console.error('Error fetching cities:', error));
-    });
+            .catch(err => {
+                console.error('Error fetching provinces:', err);
+                tampilGagal(provInfo, 'Gagal memuat provinsi.', muatProvinsi);
+            });
+    }
+
+    let reqKota = 0;
+    function muatKota(provId) {
+        const token = ++reqKota;
+        citySel.innerHTML = '<option value="">Pilih Kota</option>';
+        cityInfo.textContent = '';
+        if (!provId) return;
+
+        citySel.disabled = true;
+        ambilJson('/cities?province_id=' + encodeURIComponent(provId))
+            .then(data => {
+                if (token !== reqKota) return;
+                data.forEach(c => {
+                    const opt = document.createElement('option');
+                    opt.value = c.id;
+                    opt.textContent = c.name;
+                    citySel.appendChild(opt);
+                });
+            })
+            .catch(err => {
+                if (token !== reqKota) return;
+                console.error('Error fetching cities:', err);
+                tampilGagal(cityInfo, 'Gagal memuat kota.', function () { muatKota(provId); });
+            })
+            .finally(() => {
+                if (token === reqKota) citySel.disabled = false;
+            });
+    }
+
+    provSel.addEventListener('change', function () { muatKota(this.value); });
+    muatProvinsi();
 
     document.getElementById('btnCekOngkir').addEventListener('click', function() {
         const cityId = document.getElementById('city').value;

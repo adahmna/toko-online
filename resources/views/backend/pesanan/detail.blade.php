@@ -158,6 +158,10 @@
     <div class="alert alert-success">{{ session('success') }}</div>
     @endif
 
+    @if(session('error'))
+    <div class="alert alert-danger">{{ session('error') }}</div>
+    @endif
+
     <div class="detail-header">
         <h3>Detail Pesanan #{{ $item->id }}</h3>
         <div class="tanggal">Tanggal: {{ $item->created_at->format('d M Y H:i') }}</div>
@@ -236,6 +240,13 @@
         </tr>
     </table>
 
+    @php
+    $statusSekarang = trim((string) $item->status);
+    $terkunci = in_array($statusSekarang, ['Dikirim', 'Tiba', 'Selesai', 'Dibatalkan'], true);
+    $urutan = ['Menunggu Pembayaran' => 0, 'Proses' => 1, 'Dikirim' => 2, 'Tiba' => 3, 'Selesai' => 4, 'Dibatalkan' => 5];
+    $opsiStatus = array_keys($urutan);
+    @endphp
+
     <form action="{{ route('admin.pesanan.update', $item->id) }}" method="POST">
         @csrf
         @method('PATCH')
@@ -252,16 +263,17 @@
 
                 <div class="form-group">
                     <label>Status</label>
-                    <select name="status_pesanan" class="form-control">
-                        <option value="Menunggu Pembayaran"
-                            {{ $item->status=='Menunggu Pembayaran' ? 'selected' : '' }}>Menunggu Pembayaran</option>
-                        <option value="Proses" {{ $item->status=='Proses' ? 'selected' : '' }}>Proses</option>
-                        <option value="Dikirim" {{ $item->status=='Dikirim' ? 'selected' : '' }}>Dikirim</option>
-                        <option value="Tiba" {{ $item->status=='Tiba' ? 'selected' : '' }}>Tiba</option>
-                        <option value="Selesai" {{ $item->status=='Selesai' ? 'selected' : '' }}>Selesai</option>
-                        <option value="Dibatalkan" {{ $item->status=='Dibatalkan' ? 'selected' : '' }}>Dibatalkan
-                        </option>
+                    <select name="status_pesanan" class="form-control" {{ $terkunci ? 'disabled' : '' }}>
+                        @foreach($opsiStatus as $s)
+                        @php
+                        $nonaktif = $statusSekarang !== $s && (in_array($s, ['Tiba', 'Selesai'], true) || $urutan[$s] < ($urutan[$statusSekarang] ?? 0));
+                        @endphp
+                        <option value="{{ $s }}" {{ $statusSekarang === $s ? 'selected' : '' }} {{ $nonaktif ? 'disabled' : '' }}>{{ $s }}</option>
+                        @endforeach
                     </select>
+                    @if($terkunci)
+                    <small class="text-muted">Status sudah final / diperbarui otomatis oleh sistem (terhubung ke tracking ekspedisi).</small>
+                    @endif
                 </div>
             </div>
 

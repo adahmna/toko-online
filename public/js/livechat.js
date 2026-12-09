@@ -296,8 +296,8 @@
         '<button type="button" class="lc-rec-send" title="Kirim" aria-label="Kirim pesan suara">' + SVG_SEND + '</button>' +
       '</div>' +
       '<input type="file" class="lc-in-doc" hidden style="display:none" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip,.rar">' +
-      '<input type="file" class="lc-in-img" hidden style="display:none" accept="image/*">' +
-      '<input type="file" class="lc-in-cam" hidden style="display:none" accept="image/*" capture="environment">' +
+      '<input type="file" class="lc-in-img" hidden style="display:none" accept="image/jpeg,.jpg,.jpeg">' +
+      '<input type="file" class="lc-in-cam" hidden style="display:none" accept="image/jpeg,.jpg,.jpeg" capture="environment">' +
       '<input type="file" class="lc-in-aud" hidden style="display:none" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.opus">';
 
     const $ = s => comp.querySelector(s);
@@ -843,10 +843,28 @@ const vp = e.target.closest('.lc-vplay');
       panel.innerHTML = '<div class="lc-menu">' +
         '<button type="button" data-a="doc"><span class="lc-ic lc-ic-doc">📄</span>Dokumen</button>' +
         '<button type="button" data-a="img"><span class="lc-ic lc-ic-img">🖼️</span>Foto</button>' +
+        '<button type="button" data-a="vid"><span class="lc-ic lc-ic-vid">🎬</span>Video</button>' +
         '<button type="button" data-a="cam"><span class="lc-ic lc-ic-cam">📷</span>Kamera</button>' +
         '<button type="button" data-a="aud"><span class="lc-ic lc-ic-aud">🎧</span>Audio</button></div>';
       panel.querySelector('[data-a=doc]').onclick = () => inDoc.click();
       panel.querySelector('[data-a=img]').onclick = () => inImg.click();
+      panel.querySelector('[data-a=vid]').onclick = () => {
+        closePanel();
+        const iv = document.createElement('input');
+        iv.type = 'file';
+        iv.accept = 'video/mp4,.mp4';
+        iv.style.display = 'none';
+        document.body.appendChild(iv);
+        iv.addEventListener('cancel', () => iv.remove());
+        iv.onchange = () => {
+          const f = iv.files && iv.files[0];
+          iv.remove();
+          if (!f) return;
+          if (w.LCLampiran && !w.LCLampiran.boleh(f)) return;
+          pickFile(f);
+        };
+        iv.click();
+      };
       panel.querySelector('[data-a=cam]').onclick = openCamera;
       panel.querySelector('[data-a=aud]').onclick = () => inAud.click();
     };
@@ -1059,3 +1077,37 @@ const vp = e.target.closest('.lc-vplay');
 
   w.LiveChat = { create };
 })(window);
+
+/* batasi lampiran: foto JPG/PNG dan video MP4 */
+(function () {
+    var MAKS_FOTO_MB = 5, MAKS_VIDEO_MB = 25;
+    function ext(n) { var m = /\.([^.]+)$/.exec(n || ''); return m ? m[1].toLowerCase() : ''; }
+    function jenis(f) {
+        var t = (f.type || '').toLowerCase(), e = ext(f.name);
+        if ((t === 'image/jpeg' || t === 'image/png') && (e === 'jpg' || e === 'jpeg' || e === 'png')) return 'foto';
+        if (t === 'video/mp4' && e === 'mp4') return 'video';
+        return null;
+    }
+    function pesan(t) {
+        var d = document.createElement('div');
+        d.textContent = t;
+        d.style.cssText = 'position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#323232;color:#fff;padding:10px 16px;border-radius:8px;z-index:2147483000;font-size:14px;max-width:90vw';
+        document.body.appendChild(d);
+        setTimeout(function () { d.remove(); }, 3500);
+    }
+    function boleh(f) {
+        var j = jenis(f);
+        if (!j) { pesan('Foto hanya boleh JPG atau PNG, video hanya MP4.'); return false; }
+        if (j === 'foto' && f.size > MAKS_FOTO_MB * 1048576) { pesan('Ukuran foto maksimal ' + MAKS_FOTO_MB + ' MB.'); return false; }
+        if (j === 'video' && f.size > MAKS_VIDEO_MB * 1048576) { pesan('Ukuran video maksimal ' + MAKS_VIDEO_MB + ' MB.'); return false; }
+        return true;
+    }
+    window.LCLampiran = { boleh: boleh, jenis: jenis, pesan: pesan };
+    document.addEventListener('change', function (e) {
+        var el = e.target;
+        if (!el || el.type !== 'file' || (el.closest && el.closest('form'))) return;
+        var f = el.files && el.files[0];
+        if (!f) return;
+        if (!boleh(f)) { e.stopImmediatePropagation(); el.value = ''; }
+    }, true);
+})();

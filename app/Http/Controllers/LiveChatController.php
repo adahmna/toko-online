@@ -779,6 +779,7 @@ class LiveChatController extends Controller
             $item = [
                 'customer_id'  => $conv,
                 'nama'         => $nama,
+                'foto'         => $conv > 0 ? $this->fotoUser($conv) : null,
                 'is_guest'     => $conv < 0,
                 'last_message' => $last ? $this->previewText($last) : '',
                 'last_sender'  => $last ? $last->sender : null,
@@ -1240,11 +1241,22 @@ class LiveChatController extends Controller
 
         $request->validate([
             'message'     => 'nullable|string|max:1000',
-            'file'        => 'nullable|file|max:10240|mimes:jpg,jpeg,png,gif,webp,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,zip,rar,mp3,wav,m4a,aac,ogg,opus,webm,mp4',
+            'file'        => 'nullable|file|max:10240|mimes:jpg,jpeg,mp4,mp3,wav,m4a,aac,ogg,opus,webm',
             'reply_to_id' => 'nullable|integer',
             'product_id'  => 'nullable|integer',
             'duration'    => 'nullable|integer|min:0|max:600',
         ]);
+
+        // hanya foto JPG dan video MP4 (voice note tetap boleh)
+        if ($request->hasFile('file')) {
+            $extFile = strtolower($request->file('file')->getClientOriginalExtension());
+            $bolehFile = $request->boolean('voice')
+                ? in_array($extFile, ['webm', 'ogg', 'opus', 'm4a', 'mp3', 'wav', 'aac'], true)
+                : in_array($extFile, ['jpg', 'jpeg', 'mp4'], true);
+            if (!$bolehFile) {
+                return response()->json(['message' => 'Hanya foto JPG dan video MP4 yang bisa dikirim.'], 422);
+            }
+        }
 
         $text = trim((string) $request->input('message', ''));
 
@@ -1795,6 +1807,7 @@ class LiveChatController extends Controller
             'name'         => $this->userName($u) ?? 'Customer',
             'email'        => $u->email ?? null,
             'phone'        => $u->hp ?? $u->no_hp ?? $u->phone ?? $u->telepon ?? null,
+            'foto'        => isset($u->id) ? $this->fotoUser($u->id) : null,
             'address'      => $u->alamat ?? $u->address ?? null,
             'photo'        => $this->userPhoto($u),
             'joined'       => $this->iso($u->created_at),
@@ -1854,5 +1867,24 @@ class LiveChatController extends Controller
         }
 
         return $out;
+    }
+
+    private function fotoUser($id)
+    {
+        static $cache = [];
+        if (!array_key_exists($id, $cache)) {
+            $f = \App\Models\User::whereKey($id)->value('foto');
+            $url = null;
+            if ($f) {
+                foreach (['img-user', 'img-customer'] as $dir) {
+                    if (file_exists(public_path('storage/' . $dir . '/' . $f))) {
+                        $url = asset('storage/' . $dir . '/' . $f);
+                        break;
+                    }
+                }
+            }
+            $cache[$id] = $url;
+        }
+        return $cache[$id];
     }
 }

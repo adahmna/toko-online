@@ -3,40 +3,63 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 class OngkirController extends Controller
 {
-    // Ambil semua provinsi (pakai API gratis emsifa, tidak butuh credit)
+    // Ambil semua provinsi (emsifa, di-cache 30 hari)
     public function getProvinces()
     {
-        try {
-            $response = Http::withOptions(['verify' => false])
-                ->get('https://emsifa.github.io/api-wilayah-indonesia/api/provinces.json');
-
-            return response()->json($response->json());
-        } catch (\Exception $e) {
-            return response()->json([
-                'status'  => 500,
-                'message' => 'Gagal mengambil data provinsi: ' . $e->getMessage(),
-            ], 500);
-        }
+        return $this->ambilWilayah('provinces.json', 'wilayah_provinsi');
     }
 
-    // Ambil kabupaten/kota berdasarkan provinsi (pakai API gratis emsifa)
+    // Ambil kabupaten/kota berdasarkan provinsi (emsifa, di-cache 30 hari)
     public function getCities(Request $request)
     {
-        $provinceId = $request->input('province_id');
+        $provinceId = preg_replace('/\D/', '', (string) $request->input('province_id'));
+
+        if ($provinceId === '') {
+            return response()->json([]);
+        }
+
+        return $this->ambilWilayah("regencies/{$provinceId}.json", "wilayah_kota_{$provinceId}");
+    }
+
+    private function ambilWilayah(string $path, string $cacheKey)
+    {
+        $cached = Cache::get($cacheKey);
+        if (is_array($cached) && count($cached) > 0) {
+            return response()->json($cached);
+        }
 
         try {
             $response = Http::withOptions(['verify' => false])
-                ->get("https://emsifa.github.io/api-wilayah-indonesia/api/regencies/{$provinceId}.json");
+                ->connectTimeout(5)
+                ->timeout(10)
+                ->retry(3, 300, throw: false)
+                ->get("https://emsifa.github.io/api-wilayah-indonesia/api/{$path}");
 
-            return response()->json($response->json());
+            $data = $response->json();
+
+            if ($response->successful() && is_array($data) && count($data) > 0) {
+                Cache::put($cacheKey, $data, now()->addDays(30));
+                return response()->json($data);
+            }
+
+            Log::warning('[Wilayah] Respons tidak valid ' . $path . ' HTTP ' . $response->status() . ': ' . substr($response->body(), 0, 200));
+
+            return response()->json([
+                'status'  => 502,
+                'message' => 'Layanan data wilayah sedang bermasalah (HTTP ' . $response->status() . ').',
+            ], 502);
         } catch (\Exception $e) {
+            Log::error('[Wilayah] Gagal ' . $path . ': ' . $e->getMessage());
+
             return response()->json([
                 'status'  => 500,
-                'message' => 'Gagal mengambil data kota: ' . $e->getMessage(),
+                'message' => 'Gagal mengambil data wilayah: ' . $e->getMessage(),
             ], 500);
         }
     }

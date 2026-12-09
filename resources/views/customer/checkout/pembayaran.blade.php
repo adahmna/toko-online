@@ -166,6 +166,7 @@
         }
     }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/anim3d.css') }}">
 </head>
 
 <body>
@@ -244,6 +245,8 @@
         window.location.href = 'https://app.sandbox.midtrans.com/snap/v2/vtweb/' + snapToken;
     });
     </script>
+    <script src="{{ asset('js/scroll-reveal.js') }}"></script>
+    <script src="{{ asset('js/anim3d.js') }}" defer></script>
 </body>
 
 </html>

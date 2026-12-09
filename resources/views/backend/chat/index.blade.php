@@ -302,6 +302,27 @@ $lcStickers = collect(glob(public_path('stickers/*.*')) ?: [])
     word-break: break-word;
 }
 
+.lcx-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, .85);
+    padding: 20px;
+    cursor: zoom-out;
+}
+
+.lcx-lightbox.show { display: flex; }
+
+.lcx-lightbox img {
+    max-width: 92vw;
+    max-height: 88vh;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .6);
+}
+
 /* tombol ke pesan terbaru */
 .lcx-tobottom {
     position: fixed;
@@ -342,7 +363,7 @@ $lcStickers = collect(glob(public_path('stickers/*.*')) ?: [])
 
     <div class="lca-card lcx-chatcard">
         <div class="lca-pane" id="lcaPane">
-            <div class="lca-empty" style="margin:auto">Pilih percakapan di sebelah kiri untuk mulai membalas.</div>
+            <div class="lca-empty" style="margin:auto">Ketuk chat untuk memulai obrolan</div>
         </div>
 
         <div class="lcx-info" id="lcxInfo">
@@ -356,6 +377,7 @@ $lcStickers = collect(glob(public_path('stickers/*.*')) ?: [])
 </div>
 
 <script src="{{ asset('js/livechat.js') }}"></script>
+@include('frontend.partials.livechat-lampiran')
 <script>
 (function() {
     var CSRF = @json(csrf_token());
@@ -375,7 +397,7 @@ $lcStickers = collect(glob(public_path('stickers/*.*')) ?: [])
     };
 
     var PLACEHOLDER =
-        '<div class="lca-empty" style="margin:auto">Pilih percakapan di sebelah kiri untuk mulai membalas.</div>';
+        '<div class="lca-empty" style="margin:auto">Ketuk chat untuk memulai obrolan</div>';
     var DELETED_NAME = 'Customer ini sudah tidak aktif (dihapus)';
 
     var elConvs = document.getElementById('lcaConvs'),
@@ -425,6 +447,20 @@ $lcStickers = collect(glob(public_path('stickers/*.*')) ?: [])
         if (deleted) return '?';
         return (nama || '?').replace('Tamu – ', '').charAt(0).toUpperCase();
     }
+
+/* foto customer di avatar, fallback ke huruf */
+(function(){var s=document.createElement('style');s.textContent='.lcx-photo{overflow:hidden}.lcx-photo img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}';document.head.appendChild(s);})();
+var fotoMap = {};
+function avatarInner(nama, deleted, foto) {
+    var huruf = initial(nama, deleted);
+    if (!foto || deleted) { return esc(huruf); }
+    return '<img src="' + esc(foto) + '" alt="" data-i="' + esc(huruf) + '" onerror="this.parentNode.textContent=this.getAttribute(\'data-i\')">';
+}
+(function () {
+    var s = document.createElement('style');
+    s.textContent = '.lca-av{overflow:hidden}.lca-av img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}';
+    document.head.appendChild(s);
+})();
 
     /* ---------- request helper ---------- */
     function api(url, method, body) {
@@ -513,7 +549,7 @@ $lcStickers = collect(glob(public_path('stickers/*.*')) ?: [])
             return '<div class="lca-conv' + (current && current.id === c.customer_id ? ' active' : '') +
                 (c.unread ? ' has-unread' : '') +
                 '" data-id="' + c.customer_id + '" data-name="' + esc(nm) + '">' +
-                '<div class="lca-av">' + esc(initial(c.nama, c.deleted)) + '</div>' +
+                '<div class="lca-av">' + (fotoMap[c.customer_id] = c.foto, avatarInner(c.nama, c.deleted, c.foto)) + '</div>' +
                 '<div class="lca-info"><div class="lca-top"><span class="lca-name' + (c.deleted ?
                     ' lcx-gone' : '') +
                 '">' + esc(nm) +
@@ -600,6 +636,9 @@ $lcStickers = collect(glob(public_path('stickers/*.*')) ?: [])
 
         menu = document.createElement('div');
         menu.className = 'lcx-menu';
+        if (current && current.id === id) {
+            html = '<button type="button" data-a="close">Tutup obrolan</button>' + html;
+        }
         menu.innerHTML = html;
         document.body.appendChild(menu);
 
@@ -619,6 +658,7 @@ $lcStickers = collect(glob(public_path('stickers/*.*')) ?: [])
             if (!b) return;
             e.stopPropagation();
             closeMenu();
+            if (b.dataset.a === 'close') closePane();
             if (b.dataset.a === 'info') openInfo(id);
             if (b.dataset.a === 'pin') doPin(id);
             if (b.dataset.a === 'archive') doArchive(id);
@@ -739,7 +779,7 @@ $lcStickers = collect(glob(public_path('stickers/*.*')) ?: [])
 
         var photo = d.photo ?
             '<div class="lcx-photo" style="background-image:url(\'' + esc(d.photo) + '\')"></div>' :
-            '<div class="lcx-photo">' + esc(initial(d.name, gone)) + '</div>';
+            '<div class="lcx-photo">' + avatarInner(d.name, gone, d.foto) + '</div>';
 
         var badges = '';
         if (d.type === 'guest') badges += '<span class="lcx-badge grey">Tamu</span>';
@@ -770,6 +810,13 @@ $lcStickers = collect(glob(public_path('stickers/*.*')) ?: [])
         if (d.blocked && d.blocked_reason) html += infoRow('Alasan blokir', d.blocked_reason);
 
         elInfoBody.innerHTML = html;
+        var fullFoto = d.photo || d.foto;
+        var phEl = elInfoBody.querySelector('.lcx-photo');
+        if (phEl && fullFoto) {
+            phEl.setAttribute('data-full', fullFoto);
+            phEl.style.cursor = 'zoom-in';
+            phEl.title = 'Lihat foto';
+        }
     }
 
     function openInfo(id) {
@@ -799,6 +846,19 @@ $lcStickers = collect(glob(public_path('stickers/*.*')) ?: [])
             });
     }
 
+    var lbBox = document.createElement('div');
+    lbBox.id = 'lcxLightbox';
+    lbBox.className = 'lcx-lightbox';
+    lbBox.innerHTML = '<img alt="">';
+    document.body.appendChild(lbBox);
+    lbBox.addEventListener('click', function() { lbBox.classList.remove('show'); });
+    elInfoBody.addEventListener('click', function(e) {
+        var z = e.target.closest('[data-full]');
+        if (!z) return;
+        lbBox.querySelector('img').src = z.getAttribute('data-full');
+        lbBox.classList.add('show');
+    });
+
     document.getElementById('lcxInfoClose').addEventListener('click', closeInfo);
 
     /* ---------- panel chat ---------- */
@@ -810,6 +870,9 @@ $lcStickers = collect(glob(public_path('stickers/*.*')) ?: [])
         }
         current = null;
         elPane.innerHTML = PLACEHOLDER;
+        [].forEach.call(elConvs.querySelectorAll('.lca-conv.active'), function(el) {
+            el.classList.remove('active');
+        });
     }
 
     function syncHeadBadge(id) {
@@ -844,7 +907,7 @@ $lcStickers = collect(glob(public_path('stickers/*.*')) ?: [])
         };
 
         elPane.innerHTML =
-            '<div class="lca-head"><span class="lcx-who" data-info="' + id + '" title="Lihat info kontak"><span class="lca-av">' + esc(initial(shownName, gone)) + '</span><span' + (gone ? ' class="lcx-gone"' : '') + '>' + esc(shownName) +
+            '<div class="lca-head"><span class="lcx-who" data-info="' + id + '" title="Lihat info kontak"><span class="lca-av">' + avatarInner(shownName, gone, fotoMap[id]) + '</span><span' + (gone ? ' class="lcx-gone"' : '') + '>' + esc(shownName) +
             '<span class="lcx-badge lcx-blocked" hidden>Diblokir</span>' +
             (gone ? '<span class="lcx-badge grey">Dihapus</span>' : '') + '</span></span>' +
             '<button type="button" class="lcx-more" data-more="' + id +
@@ -1009,7 +1072,15 @@ $lcStickers = collect(glob(public_path('stickers/*.*')) ?: [])
 
     // tekan Esc untuk menutup menu
     document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') { closeMenu(); closeInfo(); }
+        if (e.key !== 'Escape') return;
+        var lbx = document.getElementById('lcxLightbox');
+        if (lbx && lbx.classList.contains('show')) { lbx.classList.remove('show'); return; }
+        if (menu) { closeMenu(); return; }
+        if (elInfo.classList.contains('open')) { closeInfo(); return; }
+        var ae = document.activeElement;
+        if (ae && /^(INPUT|TEXTAREA)$/.test(ae.tagName) && ae.value) return;
+        if (ae && ae.isContentEditable && ae.textContent.trim()) return;
+        if (current) closePane();
     });
 
     [].forEach.call(document.querySelectorAll('.lcx-tab'), function(btn) {
